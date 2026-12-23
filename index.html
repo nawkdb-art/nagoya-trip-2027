@@ -1,0 +1,986 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>나고야 3박 4일</title>
+<style>
+  :root {
+    --bg: #f7f5f0;
+    --surface: #ffffff;
+    --surface-soft: #f0ede6;
+    --ink: #1d1f1e;
+    --ink-muted: #5e6360;
+    --line: #e3dfd6;
+    --accent: #1f4e43;
+    --accent-soft: #e7f0ed;
+    --accent-ink: #ffffff;
+    --warn-bg: #fdf5e8;
+    --warn-line: #ecd7b2;
+    --warn-ink: #7d4e12;
+    --done-ink: #8a8f8c;
+    --radius: 14px;
+    --radius-sm: 10px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121413;
+      --surface: #1b1e1c;
+      --surface-soft: #242826;
+      --ink: #f1f2f0;
+      --ink-muted: #a4aba7;
+      --line: #2d322f;
+      --accent: #4ca38d;
+      --accent-soft: #1b312c;
+      --accent-ink: #0f1614;
+      --warn-bg: #2b2316;
+      --warn-line: #4d3b1e;
+      --warn-ink: #f0c27b;
+      --done-ink: #6c736f;
+    }
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .app {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 18px 16px calc(36px + env(safe-area-inset-bottom));
+  }
+
+  /* Header */
+  .hero {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .hero-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+
+  .subtitle {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: var(--ink-muted);
+  }
+
+  .flight-strip {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .flight-box {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+  }
+
+  .flight-label {
+    font-size: 11px;
+    color: var(--ink-muted);
+    margin-bottom: 2px;
+  }
+
+  .flight-time {
+    font-family: "JetBrains Mono", "Pretendard", monospace;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .alert-box {
+    background: var(--warn-bg);
+    border: 1px solid var(--warn-line);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+    font-size: 12.5px;
+    color: var(--warn-ink);
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+
+  .alert-box svg {
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  /* Progress */
+  .progress-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    color: var(--ink-muted);
+  }
+
+  .progress-track {
+    flex: 1;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--surface-soft);
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: var(--accent);
+    transition: width 220ms ease;
+    width: 0%;
+  }
+
+  /* Tabs */
+  .tabs {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    margin-bottom: 14px;
+    scrollbar-width: none;
+    min-width: 0;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+
+  .tab {
+    flex: 0 0 auto;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink-muted);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background 150ms ease, color 150ms ease, border-color 150ms ease;
+  }
+
+  .tab.active {
+    background: var(--accent);
+    color: var(--accent-ink);
+    border-color: var(--accent);
+  }
+
+  .tab:focus-visible, .btn-link:focus-visible, .check-btn:focus-visible, .add-btn:focus-visible, .del-btn:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .day-header {
+    margin-bottom: 12px;
+  }
+
+  .day-title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .day-sub {
+    margin: 3px 0 0;
+    font-size: 13px;
+    color: var(--ink-muted);
+  }
+
+  /* Cards */
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: opacity 160ms ease, border-color 160ms ease;
+  }
+
+  .card.done {
+    opacity: 0.62;
+  }
+
+  .card.done .item-title {
+    text-decoration: line-through;
+    color: var(--done-ink);
+  }
+
+  .card-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .check-btn {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    min-width: 28px;
+    margin-top: 1px;
+    border-radius: 50%;
+    border: 1.5px solid var(--line);
+    background: var(--surface);
+    color: transparent;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    transition: background 150ms ease, border-color 150ms ease, color 150ms ease;
+  }
+
+  .card.done .check-btn, .check-row.done .check-btn {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  .card-main {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .meta-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 3px;
+  }
+
+  .time {
+    font-family: "JetBrains Mono", "Pretendard", monospace;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .tag {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: var(--surface-soft);
+    color: var(--ink-muted);
+  }
+
+  .tag.must {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  .item-title {
+    margin: 0;
+    font-size: 15.5px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+
+  .menu-box {
+    margin-top: 6px;
+    padding: 8px 10px;
+    border-radius: var(--radius-sm);
+    background: var(--surface-soft);
+    font-size: 13px;
+    color: var(--ink);
+  }
+
+  .menu-box strong {
+    color: var(--accent);
+    font-weight: 700;
+    margin-right: 4px;
+  }
+
+  .desc {
+    margin: 6px 0 0;
+    font-size: 13px;
+    color: var(--ink-muted);
+  }
+
+  .card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-left: 38px;
+  }
+
+  .btn-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-height: 36px;
+    padding: 0 12px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+
+  /* Checklist */
+  .check-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .check-row {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    padding: 11px 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .check-row.done .check-text {
+    text-decoration: line-through;
+    color: var(--done-ink);
+  }
+
+  .check-text {
+    flex: 1;
+    font-size: 14px;
+    cursor: pointer;
+    min-width: 0;
+    word-break: break-word;
+  }
+
+  .del-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    border: 0;
+    background: transparent;
+    color: var(--ink-muted);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .add-form {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .add-input {
+    flex: 1;
+    min-height: 44px;
+    padding: 0 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+    font-size: 14px;
+    min-width: 0;
+  }
+
+  .add-btn {
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: var(--radius-sm);
+    border: 0;
+    background: var(--accent);
+    color: var(--accent-ink);
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .note-area {
+    width: 100%;
+    min-height: 110px;
+    margin-top: 16px;
+    padding: 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+    font-size: 13.5px;
+    resize: vertical;
+  }
+
+  .note-label {
+    display: block;
+    margin-top: 18px;
+    margin-bottom: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="hero">
+    <div class="hero-top">
+      <div>
+        <h1>나고야 3박 4일</h1>
+        <p class="subtitle">2027.01.09(토) ~ 01.12(화) · 사카에역 거점</p>
+      </div>
+    </div>
+
+    <div class="flight-strip">
+      <div class="flight-box">
+        <div class="flight-label">도착 · 1/9 (토)</div>
+        <div class="flight-time">NGO 16:50</div>
+      </div>
+      <div class="flight-box">
+        <div class="flight-label">출발 · 1/12 (화)</div>
+        <div class="flight-time">NGO 17:50</div>
+      </div>
+    </div>
+
+    <div class="alert-box">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="10"></circle>
+        <line x1="12" y1="8" x2="12" y2="12"></line>
+        <line x1="12" y1="16" x2="12.01" y2="16"></line>
+      </svg>
+      <span>1/11(월)은 일본 <strong>성인의 날(3연휴)</strong>이고, 1/12(화)는 <strong>아츠타 호라이켄 휴무</strong>예요. 히츠마부시는 1/10(일)에 드세요.</span>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <span id="progressText">0/0 완료</span>
+    </div>
+  </header>
+
+  <nav class="tabs" id="tabs" aria-label="일정 탭"></nav>
+
+  <main id="content"></main>
+</div>
+
+<script>
+const DAYS = [
+  {
+    id: "d1",
+    tab: "1/9 토",
+    title: "1/9 (토) · 도착 & 향수·돈키호테",
+    sub: "16:50 도착 → 나고야역 직행 → 사카에 체크인",
+    items: [
+      {
+        id: "d1_arr",
+        time: "16:50",
+        tag: "공항",
+        title: "중부국제공항(NGO) 도착",
+        desc: "입국·수하물 수령 후 바로 메이테츠 공항철도역으로 이동해요."
+      },
+      {
+        id: "d1_train",
+        time: "18:07→18:36",
+        tag: "열차",
+        title: "공항 → 메이테츠 나고야역",
+        desc: "뮤스카이 18:07 출발(1,430엔 · 지정석 포함) 또는 특급 18:17→18:55(980엔). 놓치면 다음 뮤스카이 18:37→19:06이에요."
+      },
+      {
+        id: "d1_mucha",
+        time: "~19:30",
+        tag: "필수 쇼핑",
+        must: true,
+        title: "@cosme NAGOYA (게이트타워몰 5층)",
+        menuLabel: "구매",
+        menu: "알폰스 무하 쇼콜라 이데알 체리 초콜릿 1897",
+        desc: "매일 10:00~20:00. 3연휴 품절 대비로 첫날 나고야역 지나실 때 먼저 확보해 두세요. 실제 재고는 현장 확인 필요.",
+        map: "https://maps.google.com/?cid=9709429557293127019&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      },
+      {
+        id: "d1_hotel",
+        time: "~20:00",
+        tag: "숙소",
+        title: "사카에역 숙소 체크인",
+        desc: "짐 풀고 가볍게 저녁 먹으러 나가기 좋은 시간이에요."
+      },
+      {
+        id: "d1_dinner1",
+        time: "저녁 ①",
+        tag: "맛집",
+        title: "야마모토야 혼텐 사카에혼마치토리점",
+        menuLabel: "대표 메뉴",
+        menu: "미소니코미 우동 (진한 아카미소 뚝배기 우동)",
+        desc: "금·토 11:00~24:00 (평일·일 ~22:00). 추운 1월 밤에 뜨끈하게 먹기 좋아요.",
+        map: "https://maps.google.com/?cid=15256585042178209479&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      },
+      {
+        id: "d1_dinner2",
+        time: "저녁 ②",
+        tag: "맛집",
+        title: "세카이노 야마짱 혼텐",
+        menuLabel: "대표 메뉴",
+        menu: "환상의 테바사키 (후추향 닭날개 튀김)",
+        desc: "토 15:00~00:15 (평일 16:00~23:15 · 일 15:00~23:15). 맥주 한잔 곁들이기 좋아요.",
+        map: "https://maps.google.com/?cid=6247528068591419659&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      },
+      {
+        id: "d1_oasis",
+        time: "야경",
+        tag: "산책",
+        title: "오아시스 21",
+        desc: "매일 06:00~23:00. 숙소 근처에서 물의 우주선 야경 보고 들어오면 딱이에요.",
+        map: "https://maps.google.com/?cid=6106570356913046486&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      },
+      {
+        id: "d1_donki",
+        time: "밤 쇼핑",
+        tag: "필수 쇼핑",
+        must: true,
+        title: "돈키호테 사카에 본점 (24시간)",
+        menuLabel: "구매",
+        menu: "메롯(melotte) 컬러렌즈 (품절 시 모락 MOLAK)",
+        desc: "2층 컬러렌즈 코너. 여권 챙기면 5,000엔 이상 10% 면세. 메롯 재고·도수는 현장에서 확인하세요.",
+        map: "https://maps.google.com/?cid=9054236104770801935&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      }
+    ]
+  },
+  {
+    id: "d2",
+    tab: "1/10 일",
+    title: "1/10 (일) · 오스 & 미식 데이",
+    sub: "화요일 휴무 피해 히츠마부시까지 완벽 클리어",
+    items: [
+      {
+        id: "d2_komeda",
+        time: "09:00",
+        tag: "카페",
+        title: "코메다 커피 BINO 사카에점",
+        menuLabel: "대표 메뉴",
+        menu: "모닝 서비스 (오전 11시 전 음료 주문 시 토스트 + 삶은달걀/오구라 팥 선택 무료)",
+        desc: "매일 07:30~23:00. 나고야 대표 모닝 문화로 아침 시작하기 좋아요.",
+        map: "https://maps.google.com/?cid=9348175470602895996&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      },
+      {
+        id: "d2_osu",
+        time: "10:30",
+        tag: "산책",
+        title: "오스칸논 & 오스 상점가",
+        desc: "매일 06:00~19:00. 사카에에서 걸어 내려가 구경하기 좋아요.",
+        map: "https://maps.google.com/?cid=2881118202202290152&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      },
+      {
+        id: "d2_konparu",
+        time: "12:00",
+        tag: "카페/브런치",
+        title: "곤파루 오스 본점",
+        menuLabel: "대표 메뉴",
+        menu: "에비후라이 산도 (바삭한 새우튀김 샌드위치)",
+        desc: "매일 08:00~19:00. 레트로 다방 감성 맛집이에요.",
+        map: "https://maps.google.com/?cid=12588659716066530604&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      },
+      {
+        id: "d2_horaiken",
+        time: "14:30~16:00",
+        tag: "핵심 맛집",
+        must: true,
+        title: "아츠타 호라이켄 마츠자카야점",
+        menuLabel: "대표 메뉴",
+        menu: "히츠마부시 (숯불 장어덮밥 · 그대로 / 양념 / 오차즈케)",
+        desc: "주말 브레이크 없음 11:00~20:30. 1/12(화) 휴무라 무조건 오늘 드세요. 3연휴 웨이팅이 길 수 있어요.",
+        map: "https://maps.google.com/?cid=14830168509557160238&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      },
+      {
+        id: "d2_yabaton",
+        time: "18:30",
+        tag: "맛집",
+        title: "야바톤 야바쵸본점",
+        menuLabel: "대표 메뉴",
+        menu: "와라지 돈카츠 / 미소카츠 (진한 아카미소 소스)",
+        desc: "매일 11:00~21:00. 마츠자카야에서 걸어서 금방이에요.",
+        map: "https://maps.google.com/?cid=998878612653937480&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      }
+    ]
+  },
+  {
+    id: "d3",
+    tab: "1/11 월",
+    title: "1/11 (월 · 성인의 날) · 시라카와고",
+    sub: "일본 3연휴 공휴일 · 종일 투어 확정",
+    items: [
+      {
+        id: "d3_tour",
+        time: "종일",
+        tag: "투어 확정",
+        must: true,
+        title: "시라카와고 일일 투어",
+        desc: "1월은 눈이 많고 영하권이에요. 미끄럼 방지 신발, 핫팩, 장갑, 두꺼운 양말 꼭 챙기세요."
+      },
+      {
+        id: "d3_dinner",
+        time: "저녁",
+        tag: "휴식",
+        title: "사카에역 복귀 후 식사",
+        desc: "첫날 못 간 세카이노 야마짱 혼텐(월 16:00~23:15) 또는 야마모토야 혼텐(월 11:00~22:00)으로 마무리하세요."
+      }
+    ]
+  },
+  {
+    id: "d4",
+    tab: "1/12 화",
+    title: "1/12 (화) · 나고야 성 & 귀국",
+    sub: "14:48 사카에 출발 → 15:43 공항 도착 (17:50 비행기)",
+    items: [
+      {
+        id: "d4_castle",
+        time: "09:30",
+        tag: "관광",
+        title: "나고야 성",
+        desc: "매일 09:00~16:30. 오전 산책 코스로 여유롭게 다녀오기 좋아요.",
+        map: "https://maps.google.com/?cid=13390302821165147767&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      },
+      {
+        id: "d4_lunch",
+        time: "12:00",
+        tag: "점심",
+        title: "사카에역/나고야역 점심 & 기념품",
+        desc: "아츠타 호라이켄 마츠자카야점은 화요일 휴무예요. 남은 기념품 여유롭게 챙기세요."
+      },
+      {
+        id: "d4_pack",
+        time: "14:00",
+        tag: "체크",
+        title: "숙소 짐 픽업 (향수 포장 확인)",
+        desc: "향수는 파손·액체 규정 대비로 위탁 수하물에 옷으로 두툼하게 감싸 넣으세요."
+      },
+      {
+        id: "d4_train",
+        time: "14:48→15:43",
+        tag: "열차",
+        must: true,
+        title: "사카에역 → 중부국제공항(NGO)",
+        desc: "추천: 14:48 사카에(메이조센 3번선) → 가나야마 14:55/15:05(메이테츠 특급 3번선) → 15:43 도착 (1,120엔). 빠른 뮤스카이는 14:39 출발 → 15:24 도착 (1,570엔)."
+      },
+      {
+        id: "d4_flight",
+        time: "17:50",
+        tag: "출발",
+        title: "중부국제공항(NGO) 출발",
+        desc: "출발 약 2시간 전 도착 일정이라 여유 있어요."
+      }
+    ]
+  }
+];
+
+const DEFAULT_CHECKLIST = [
+  { id: "c_passport", text: "여권 챙기기 (돈키호테 5,000엔↑ 10% 면세)" },
+  { id: "c_lens_info", text: "메롯(melotte) 렌즈 도수 메모해 두기" },
+  { id: "c_mucha", text: "1/9 나고야역 @cosme 무하 체리 초콜릿 향수 확인" },
+  { id: "c_shirakawa_shoes", text: "시라카와고용 미끄럼 방지 신발" },
+  { id: "c_hotpack", text: "핫팩 · 장갑 · 방한용품" },
+  { id: "c_perfume_pack", text: "향수 위탁 수하물 포장용 옷/완충재" },
+  { id: "c_esim", text: "eSIM / 포켓와이파이 · 돼지코(110V)" },
+  { id: "c_card", text: "트래블카드 / 엔화 현금" }
+];
+
+const ALL_ITEMS = DAYS.flatMap(d => d.items);
+let activeTab = sessionStorage.getItem("ng_tab") || "d1";
+
+function getDone(id) {
+  return localStorage.getItem("ng_done_" + id) === "1";
+}
+
+function setDone(id, val) {
+  if (val) localStorage.setItem("ng_done_" + id, "1");
+  else localStorage.removeItem("ng_done_" + id);
+}
+
+function getCustomItems() {
+  try {
+    return JSON.parse(localStorage.getItem("ng_custom_checks") || "[]");
+  } catch {
+    return [];
+  }
+}
+
+function saveCustomItems(list) {
+  localStorage.setItem("ng_custom_checks", JSON.stringify(list));
+}
+
+function updateProgress() {
+  const custom = getCustomItems();
+  const total = ALL_ITEMS.length + DEFAULT_CHECKLIST.length + custom.length;
+  let done = 0;
+  for (const it of ALL_ITEMS) if (getDone(it.id)) done++;
+  for (const it of DEFAULT_CHECKLIST) if (getDone(it.id)) done++;
+  for (const it of custom) if (getDone(it.id)) done++;
+  const pct = total ? Math.round((done / total) * 100) : 0;
+  document.getElementById("progressFill").style.width = pct + "%";
+  document.getElementById("progressText").textContent = `${done}/${total} 완료`;
+}
+
+function renderTabs() {
+  const nav = document.getElementById("tabs");
+  const allTabs = [...DAYS.map(d => ({ id: d.id, label: d.tab })), { id: "check", label: "체크리스트" }];
+  nav.innerHTML = "";
+  for (const t of allTabs) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "tab" + (activeTab === t.id ? " active" : "");
+    b.textContent = t.label;
+    b.onclick = () => {
+      activeTab = t.id;
+      sessionStorage.setItem("ng_tab", activeTab);
+      renderTabs();
+      renderContent();
+    };
+    nav.appendChild(b);
+  }
+}
+
+function checkIcon() {
+  return `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
+}
+
+function mapIcon() {
+  return `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>`;
+}
+
+function renderDay(day) {
+  const main = document.getElementById("content");
+  main.innerHTML = "";
+
+  const hdr = document.createElement("div");
+  hdr.className = "day-header";
+  hdr.innerHTML = `<h2 class="day-title">${day.title}</h2><p class="day-sub">${day.sub}</p>`;
+  main.appendChild(hdr);
+
+  const list = document.createElement("div");
+  list.className = "timeline";
+
+  for (const item of day.items) {
+    const done = getDone(item.id);
+    const card = document.createElement("article");
+    card.className = "card" + (done ? " done" : "");
+
+    const row = document.createElement("div");
+    row.className = "card-row";
+
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "check-btn";
+    btn.setAttribute("aria-label", item.title + " 완료 체크");
+    btn.innerHTML = checkIcon();
+    btn.onclick = () => {
+      const next = !getDone(item.id);
+      setDone(item.id, next);
+      card.classList.toggle("done", next);
+      updateProgress();
+    };
+
+    const body = document.createElement("div");
+    body.className = "card-main";
+
+    const meta = document.createElement("div");
+    meta.className = "meta-line";
+    meta.innerHTML = `<span class="time">${item.time}</span><span class="tag${item.must ? " must" : ""}">${item.tag}</span>`;
+    body.appendChild(meta);
+
+    const h = document.createElement("h3");
+    h.className = "item-title";
+    h.textContent = item.title;
+    body.appendChild(h);
+
+    if (item.menu) {
+      const m = document.createElement("div");
+      m.className = "menu-box";
+      m.innerHTML = `<strong>${item.menuLabel || "대표 메뉴"}</strong> ${item.menu}`;
+      body.appendChild(m);
+    }
+
+    if (item.desc) {
+      const p = document.createElement("p");
+      p.className = "desc";
+      p.textContent = item.desc;
+      body.appendChild(p);
+    }
+
+    row.appendChild(btn);
+    row.appendChild(body);
+    card.appendChild(row);
+
+    if (item.map) {
+      const acts = document.createElement("div");
+      acts.className = "card-actions";
+      const a = document.createElement("a");
+      a.className = "btn-link";
+      a.href = item.map;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.innerHTML = `${mapIcon()} 지도 열기`;
+      acts.appendChild(a);
+      card.appendChild(acts);
+    }
+
+    list.appendChild(card);
+  }
+
+  main.appendChild(list);
+}
+
+function renderChecklist() {
+  const main = document.getElementById("content");
+  main.innerHTML = "";
+
+  const hdr = document.createElement("div");
+  hdr.className = "day-header";
+  hdr.innerHTML = `<h2 class="day-title">여행 체크리스트</h2><p class="day-sub">챙길 물건이랑 메모를 탭해서 체크해 두세요</p>`;
+  main.appendChild(hdr);
+
+  const form = document.createElement("form");
+  form.className = "add-form";
+  const input = document.createElement("input");
+  input.type = "text";
+  input.className = "add-input";
+  input.placeholder = "준비물이나 할 일 추가";
+  const addBtn = document.createElement("button");
+  addBtn.type = "submit";
+  addBtn.className = "add-btn";
+  addBtn.textContent = "추가";
+  form.appendChild(input);
+  form.appendChild(addBtn);
+  form.onsubmit = (e) => {
+    e.preventDefault();
+    const text = input.value.trim();
+    if (!text) return;
+    const custom = getCustomItems();
+    custom.push({ id: "u_" + Date.now(), text });
+    saveCustomItems(custom);
+    input.value = "";
+    renderChecklist();
+    updateProgress();
+  };
+  main.appendChild(form);
+
+  const list = document.createElement("div");
+  list.className = "check-list";
+
+  const custom = getCustomItems();
+  const combined = [
+    ...DEFAULT_CHECKLIST.map(it => ({ ...it, custom: false })),
+    ...custom.map(it => ({ ...it, custom: true }))
+  ];
+
+  for (const item of combined) {
+    const done = getDone(item.id);
+    const row = document.createElement("div");
+    row.className = "check-row" + (done ? " done" : "");
+
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "check-btn";
+    btn.innerHTML = checkIcon();
+    const toggle = () => {
+      const next = !getDone(item.id);
+      setDone(item.id, next);
+      row.classList.toggle("done", next);
+      updateProgress();
+    };
+    btn.onclick = toggle;
+
+    const span = document.createElement("span");
+    span.className = "check-text";
+    span.textContent = item.text;
+    span.onclick = toggle;
+
+    row.appendChild(btn);
+    row.appendChild(span);
+
+    if (item.custom) {
+      const del = document.createElement("button");
+      del.type = "button";
+      del.className = "del-btn";
+      del.setAttribute("aria-label", "삭제");
+      del.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>`;
+      del.onclick = () => {
+        const nextList = getCustomItems().filter(x => x.id !== item.id);
+        saveCustomItems(nextList);
+        localStorage.removeItem("ng_done_" + item.id);
+        renderChecklist();
+        updateProgress();
+      };
+      row.appendChild(del);
+    }
+
+    list.appendChild(row);
+  }
+  main.appendChild(list);
+
+  const label = document.createElement("label");
+  label.className = "note-label";
+  label.htmlFor = "tripNote";
+  label.textContent = "메모 (도수, 예약번호, 살 것 등)";
+  const note = document.createElement("textarea");
+  note.id = "tripNote";
+  note.className = "note-area";
+  note.placeholder = "예: 메롯 렌즈 도수, 시라카와고 투어 집결지 등";
+  note.value = localStorage.getItem("ng_note") || "";
+  note.oninput = () => {
+    localStorage.setItem("ng_note", note.value);
+  };
+  main.appendChild(label);
+  main.appendChild(note);
+}
+
+function renderContent() {
+  if (activeTab === "check") {
+    renderChecklist();
+  } else {
+    const day = DAYS.find(d => d.id === activeTab) || DAYS[0];
+    renderDay(day);
+  }
+  updateProgress();
+}
+
+renderTabs();
+renderContent();
+</script>
+</body>
+</html>
