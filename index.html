@@ -506,8 +506,8 @@ const DAYS = [
   {
     id: "d1",
     tab: "1/9 토",
-    title: "1/9 (토) · 도착 & 향수·돈키호테",
-    sub: "16:50 도착 → 나고야역 직행 → 사카에 체크인",
+    title: "1/9 (토) · 도착 & 톤파치·돈키호테",
+    sub: "16:50 도착 → 나고야역 → 츠루마이 톤파치 → 사카에 체크인",
     items: [
       {
         id: "d1_arr",
@@ -524,15 +524,14 @@ const DAYS = [
         desc: "뮤스카이 18:07 출발(1,430엔 · 지정석 포함) 또는 특급 18:17→18:55(980엔). 놓치면 다음 뮤스카이 18:37→19:06이에요."
       },
       {
-        id: "d1_mucha",
-        time: "~19:30",
-        tag: "필수 쇼핑",
-        must: true,
-        title: "@cosme NAGOYA (게이트타워몰 5층)",
-        menuLabel: "구매",
-        menu: "알폰스 무하 쇼콜라 이데알 체리 초콜릿 1897",
-        desc: "매일 10:00~20:00. 3연휴 품절 대비로 첫날 나고야역 지나실 때 먼저 확보해 두세요. 실제 재고는 현장 확인 필요.",
-        map: "https://maps.google.com/?cid=9709429557293127019&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+        id: "d1_tonpachi",
+        time: "~19:00",
+        tag: "맛집",
+        title: "톤파치 (とん八)",
+        menuLabel: "대표 메뉴",
+        menu: "미소돈카츠 정식 (1,800엔) · 미소히레카츠 정식 (1,850엔) · 미소카츠 덮밥 (1,300엔)",
+        desc: "츠루마이역 6번 출구 도보 5분. 저녁 17:00~20:00 L.O. 오카자키 핫쵸미소(무첨가) 수제 소스. 현금 전용 · 예약 불가 · 17석(대기 있음). 일·화 휴무, 공휴일은 점심만 영업해 1/9(토) 저녁이 유일한 기회예요. 큰 캐리어는 츠루마이·가나야마역 코인락커 참고.",
+        map: "https://maps.app.goo.gl/DHm2HyNmFVTpk9Re8?g_st=akt"
       },
       {
         id: "d1_hotel",
@@ -543,22 +542,22 @@ const DAYS = [
       },
       {
         id: "d1_dinner1",
-        time: "저녁 ①",
+        time: "대안 ①",
         tag: "맛집",
         title: "야마모토야 혼텐 사카에혼마치토리점",
         menuLabel: "대표 메뉴",
         menu: "미소니코미 우동 (진한 아카미소 뚝배기 우동)",
-        desc: "금·토 11:00~24:00 (평일·일 ~22:00). 추운 1월 밤에 뜨끈하게 먹기 좋아요.",
+        desc: "톤파치 대기·마감 실패 시 대안. 금·토 11:00~24:00 (평일·일 ~22:00). 추운 1월 밤에 뜨끈하게 먹기 좋아요.",
         map: "https://maps.google.com/?cid=15256585042178209479&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
       },
       {
         id: "d1_dinner2",
-        time: "저녁 ②",
+        time: "대안 ②",
         tag: "맛집",
         title: "세카이노 야마짱 혼텐",
         menuLabel: "대표 메뉴",
         menu: "환상의 테바사키 (후추향 닭날개 튀김)",
-        desc: "토 15:00~00:15 (평일 16:00~23:15 · 일 15:00~23:15). 맥주 한잔 곁들이기 좋아요.",
+        desc: "톤파치 대기·마감 실패 시 대안(야식). 토 15:00~00:15 (평일 16:00~23:15 · 일 15:00~23:15). 맥주 한잔 곁들이기 좋아요.",
         map: "https://maps.google.com/?cid=6247528068591419659&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
       },
       {
@@ -585,7 +584,7 @@ const DAYS = [
   {
     id: "d2",
     tab: "1/10 일",
-    title: "1/10 (일) · 오스 & 미식 데이",
+    title: "1/10 (일) · @cosme & 오스 미식 데이",
     sub: "화요일 휴무 피해 히츠마부시까지 완벽 클리어",
     items: [
       {
@@ -599,8 +598,19 @@ const DAYS = [
         map: "https://maps.google.com/?cid=9348175470602895996&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
       },
       {
+        id: "d2_mucha",
+        time: "10:00",
+        tag: "필수 쇼핑",
+        must: true,
+        title: "@cosme NAGOYA (게이트타워몰 5층)",
+        menuLabel: "구매",
+        menu: "알폰스 무하 쇼콜라 이데알 체리 초콜릿 1897",
+        desc: "일요일도 10:00~20:00. 1/9 톤파치 우선으로 일요일 오전 오픈 맞춰 방문. 사카에에서 지하철 약 15분. 실제 재고는 현장 확인 필요.",
+        map: "https://maps.google.com/?cid=9709429557293127019&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      },
+      {
         id: "d2_osu",
-        time: "10:30",
+        time: "11:15",
         tag: "산책",
         title: "오스칸논 & 오스 상점가",
         desc: "매일 06:00~19:00. 사카에에서 걸어 내려가 구경하기 좋아요.",
@@ -634,7 +644,7 @@ const DAYS = [
         title: "야바톤 야바쵸본점",
         menuLabel: "대표 메뉴",
         menu: "와라지 돈카츠 / 미소카츠 (진한 아카미소 소스)",
-        desc: "매일 11:00~21:00. 마츠자카야에서 걸어서 금방이에요.",
+        desc: "매일 11:00~21:00. 마츠자카야에서 걸어서 금방이에요. 전날(1/9) 톤파치를 드셨다면 미소카츠 이틀 연속이라 야마모토야 혼텐(미소니코미 우동)·세카이노 야마짱(테바사키)으로 바꿔도 좋아요.",
         map: "https://maps.google.com/?cid=998878612653937480&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
       }
     ]
@@ -712,7 +722,7 @@ const DAYS = [
 const DEFAULT_CHECKLIST = [
   { id: "c_passport", text: "여권 챙기기 (돈키호테 5,000엔↑ 10% 면세)" },
   { id: "c_lens_info", text: "메롯(melotte) 렌즈 도수 메모해 두기" },
-  { id: "c_mucha", text: "1/9 나고야역 @cosme 무하 체리 초콜릿 향수 확인" },
+  { id: "c_mucha", text: "1/10 @cosme NAGOYA 무하 체리 초콜릿 향수 확인" },
   { id: "c_shirakawa_shoes", text: "시라카와고용 미끄럼 방지 신발" },
   { id: "c_hotpack", text: "핫팩 · 장갑 · 방한용품" },
   { id: "c_perfume_pack", text: "향수 위탁 수하물 포장용 옷/완충재" },
