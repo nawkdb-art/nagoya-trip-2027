@@ -122,6 +122,18 @@
     color: var(--ink);
   }
 
+  .flight-hint {
+    margin: 0;
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: var(--ink-muted);
+  }
+
+  .flight-hint strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
   .alert-box {
     background: var(--warn-bg);
     border: 1px solid var(--warn-line);
@@ -762,6 +774,7 @@
         <div class="flight-time">NGO 17:50</div>
       </div>
     </div>
+    <p class="flight-hint">나고야 공항 = <strong>주부 국제공항(센트레아 · セントレア / Centrair, NGO)</strong> · 표지판·열차 전광판에는 <strong>セントレア / Centrair</strong>로 표시돼요.</p>
 
     <div class="alert-box">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -769,7 +782,7 @@
         <line x1="12" y1="8" x2="12" y2="12"></line>
         <line x1="12" y1="16" x2="12.01" y2="16"></line>
       </svg>
-      <span>1/11(월)은 일본 <strong>성인의 날(3연휴)</strong>이고, 1/12(화)는 <strong>아츠타 호라이켄·미센(矢場味仙) 휴무</strong>예요. 히츠마부시는 1/10(일), 라멘은 1/11(월) 저녁에 드세요.</span>
+      <span>1/11(월)은 일본 <strong>성인의 날(3연휴)</strong>이고, 1/12(화)는 <strong>아츠타 호라이켄·미센(矢場味仙) 휴무</strong>예요. 히츠마부시는 1/10(일), 라멘은 1/11(월) 투어 복귀 후 야식으로 드세요.</span>
     </div>
 
     <div class="progress-wrap">
@@ -795,29 +808,29 @@
       <div class="timeline">
         <article class="card" data-id="d1_arr">
           <div class="card-row">
-            <button type="button" class="check-btn" data-check="d1_arr" aria-label="중부국제공항(NGO) 도착 완료 체크"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></button>
+            <button type="button" class="check-btn" data-check="d1_arr" aria-label="주부 국제공항(센트레아 · セントレア / Centrair, NGO) 도착 완료 체크"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></button>
             <div class="card-main">
               <div class="meta-line"><span class="time">16:50</span><span class="tag">공항</span></div>
-              <h3 class="item-title">중부국제공항(NGO) 도착</h3>
-              <p class="desc">입국·수하물 수령 후 바로 메이테츠 공항철도역으로 이동해요.</p>
+              <h3 class="item-title">주부 국제공항(센트레아 · セントレア / Centrair, NGO) 도착</h3>
+              <p class="desc">입국·수하물 수령 후 바로 메이테츠 공항철도역으로 이동해요. 표지판·열차 전광판에는 セントレア / Centrair로 표시돼요.</p>
             </div>
           </div>
         </article>
         <article class="card" data-id="d1_train">
           <div class="card-row">
-            <button type="button" class="check-btn" data-check="d1_train" aria-label="공항 → 가나야마(金山)역 → 츠루마이역 완료 체크"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></button>
+            <button type="button" class="check-btn" data-check="d1_train" aria-label="센트레아(주부 국제공항) → 가나야마(金山)역 → 츠루마이역 완료 체크"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></button>
             <div class="card-main">
               <div class="meta-line"><span class="time">18:07→18:31</span><span class="tag">열차</span></div>
-              <h3 class="item-title">공항 → 가나야마(金山)역 → 츠루마이역</h3>
+              <h3 class="item-title">센트레아(주부 국제공항) → 가나야마(金山)역 → 츠루마이역</h3>
               <div class="cost-line">
                 <span class="cost cash"><b class="pay cash">현금</b><span>뮤스카이 1,360엔 (특급 일반차 910엔) + JR 츠루마이 160엔</span></span>
                 <span class="cost cash"><b class="pay cash">현금</b><span>코인락커 예비 ~500엔</span></span>
               </div>
-              <p class="desc">메이테츠 뮤스카이 18:07 → 가나야마 18:31 (24분 · 기본 910엔 + 뮤티켓 450엔 = 1,360엔) 또는 특급 일반차 18:17 → 가나야마 18:49 (32분 · 910엔, 추가권 없음). 놓치면 다음 뮤스카이 18:37 → 19:01이에요. 가나야마역에서 JR 주오선(중앙선 · 1번선 · 다지미/나카쓰가와 방면)으로 갈아타 1정거장(약 3분 · 160엔) 타면 츠루마이역에 도착해요. IC카드(스이카·이코카·마나카) 하나로 메이테츠·JR 둘 다 탈 수 있고, 뮤스카이는 뮤티켓을 따로 사서 타면 돼요.</p>
+              <p class="desc">센트레아역(주부 국제공항)에서 메이테츠 뮤스카이 18:07 → 가나야마 18:31 (24분 · 기본 910엔 + 뮤티켓 450엔 = 1,360엔) 또는 특급 일반차 18:17 → 가나야마 18:49 (32분 · 910엔, 추가권 없음). 놓치면 다음 뮤스카이 18:37 → 19:01이에요. 가나야마역에서 JR 주오선(중앙선 · 1번선 · 다지미/나카쓰가와 방면)으로 갈아타 1정거장(약 3분 · 160엔) 타면 츠루마이역에 도착해요. IC카드(스이카·이코카·마나카) 하나로 메이테츠·JR 둘 다 탈 수 있고, 뮤스카이는 뮤티켓을 따로 사서 타면 돼요.</p>
             </div>
           </div>
           <div class="card-actions">
-            <a class="btn-link" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E4%B8%AD%E9%83%A8%E5%9B%BD%E9%9A%9B%E7%A9%BA%E6%B8%AF%20%E3%82%BB%E3%83%B3%E3%83%88%E3%83%AC%E3%82%A2&amp;destination=%E9%87%91%E5%B1%B1%E9%A7%85&amp;travelmode=transit" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"></polygon></svg> 구글맵 길찾기 · 공항→가나야마</a>
+            <a class="btn-link" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E4%B8%AD%E9%83%A8%E5%9B%BD%E9%9A%9B%E7%A9%BA%E6%B8%AF%20%E3%82%BB%E3%83%B3%E3%83%88%E3%83%AC%E3%82%A2&amp;destination=%E9%87%91%E5%B1%B1%E9%A7%85&amp;travelmode=transit" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"></polygon></svg> 구글맵 길찾기 · 센트레아→가나야마</a>
             <a class="btn-link" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E9%87%91%E5%B1%B1%E9%A7%85&amp;destination=%E9%B6%B4%E8%88%9E%E9%A7%85&amp;travelmode=transit" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"></polygon></svg> 구글맵 길찾기 · 가나야마→츠루마이</a>
             <a class="btn-link" href="https://www.google.com/maps/@35.1681,136.9066,13z/data=!5m1!1e2" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg> 구글맵 노선도</a>
           </div>
@@ -1062,44 +1075,124 @@
 
     <section class="day-panel" data-panel="d3" data-tab="1/11 월">
       <div class="day-header">
-        <h2 class="day-title">1/11 (월 · 성인의 날) · 시라카와고</h2>
-        <p class="day-sub">일본 3연휴 공휴일 · 종일 투어 확정</p>
+        <h2 class="day-title">1/11 (월 · 성인의 날) · 시라카와고 라이트업 투어</h2>
+        <p class="day-sub">09:00 집합 → 21:30 사카에역 도착 · 마이리얼트립 라이트업 프리미엄 투어</p>
       </div>
       <div class="day-budget">
         <div class="db-caption">이 날 예상 경비 · <strong>2인 기준</strong> (괄호는 1인 금액 · 항목 배지는 1인 단가)</div>
-        <div class="db-row"><span class="pay cash">현금</span><strong class="db-amount">약 7,000엔</strong><span class="db-note">(1인 3,500엔)</span> <span class="db-note">시라카와고 간식·점심·기념품·동전</span></div>
-        <div class="db-row"><span class="pay card">카드</span><span class="db-note">약 3,200~4,000엔 (1인 약 1,600~2,000엔 · 미센 라멘 + 곁들임)</span></div>
+        <div class="db-row"><span class="pay cash">현금</span><strong class="db-amount">약 4,000~5,000엔</strong><span class="db-note">(1인 2,000~2,500엔)</span> <span class="db-note">다카야마 점심 자유식 + 로쿠쥬반 히다규 꼬치 (현금/QR)</span></div>
+        <div class="db-row"><span class="pay card">카드</span><strong class="db-amount">약 1,500~2,500엔</strong><span class="db-note">(1인 750~1,250엔 · 미센 야식 · 배부르면 미니 2개~)</span></div>
       </div>
       <div class="timeline">
+        <article class="card" data-id="d3_meet">
+          <div class="card-row">
+            <button type="button" class="check-btn" data-check="d3_meet" aria-label="09:00 사카에 중심가 출발 완료 체크"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></button>
+            <div class="card-main">
+              <div class="meta-line"><span class="time">09:00</span><span class="tag">집합</span></div>
+              <h3 class="item-title">09:00 사카에 중심가 출발</h3>
+              <p class="desc">집합 위치는 예약 확정 안내를 참고하세요. 45인승 대형버스/마이크로버스 · 한국어 가이드.</p>
+            </div>
+          </div>
+        </article>
         <article class="card" data-id="d3_tour">
           <div class="card-row">
-            <button type="button" class="check-btn" data-check="d3_tour" aria-label="시라카와고 일일 투어 완료 체크"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></button>
+            <button type="button" class="check-btn" data-check="d3_tour" aria-label="시라카와고 라이트업 프리미엄 당일투어 완료 체크"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></button>
             <div class="card-main">
-              <div class="meta-line"><span class="time">종일</span><span class="tag must">투어 확정</span></div>
-              <h3 class="item-title">시라카와고 일일 투어</h3>
-              <div class="cost-line">
-                <span class="cost cash"><b class="pay cash">현금</b><span>시라카와고 간식·점심·기념품·동전 약 3,500엔</span></span>
+              <div class="meta-line"><span class="time">09:00~21:30</span><span class="tag must">투어 확정</span></div>
+              <h3 class="item-title">시라카와고 라이트업 프리미엄 당일투어</h3>
+              <div class="menu-box"><strong>상품</strong> (겨울한정) 나고야출발 다카야마 &amp; 시라카와고 라이트업 프리미엄 당일투어 (한국어 가이드)</div>
+              <div class="menu-box"><strong>포함</strong> 전용 차량 · 한국어 가이드 · 고속도로 통행료·주차료 · 시라카와고 마을 입장권 · 히다규 정식 석식</div>
+              <div class="menu-box"><strong>불포함</strong> 다카야마 점심식사 · 개인경비 · 여행자 보험</div>
+              <div class="route-summary">
+                <span class="rs-label">투어 흐름</span>
+                <span class="rs-chip">09:00 집합·출발</span>
+                <span class="rs-arrow" aria-hidden="true">→</span>
+                <span class="rs-chip">히루가노 고원 휴게소(약 10분)</span>
+                <span class="rs-arrow" aria-hidden="true">→</span>
+                <span class="rs-chip">11:30 다카야마</span>
+                <span class="rs-arrow" aria-hidden="true">→</span>
+                <span class="rs-chip">14:00 시라카와고 이동</span>
+                <span class="rs-arrow" aria-hidden="true">→</span>
+                <span class="rs-chip">15:00~19:00 시라카와고</span>
+                <span class="rs-arrow" aria-hidden="true">→</span>
+                <span class="rs-chip">19:00 나고야 출발</span>
+                <span class="rs-arrow" aria-hidden="true">→</span>
+                <span class="rs-chip">21:30 사카에역 도착</span>
               </div>
-              <p class="desc">1월은 눈이 많고 영하권이에요. 미끄럼 방지 신발, 핫팩, 장갑, 두꺼운 양말 꼭 챙기세요.</p>
+              <p class="desc">폭설·도로 정체 시 도착이 지연될 수 있어요.</p>
+            </div>
+          </div>
+          <div class="card-actions">
+            <a class="btn-link" href="https://experiences.myrealtrip.com/products/6212261" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg> 마이리얼트립 예약 상세</a>
+          </div>
+        </article>
+        <article class="card" data-id="d3_takayama">
+          <div class="card-row">
+            <button type="button" class="check-btn" data-check="d3_takayama" aria-label="다카야마 도착 · 미야카와 아침시장 &amp; 옛거리 완료 체크"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></button>
+            <div class="card-main">
+              <div class="meta-line"><span class="time">11:30</span><span class="tag">자유시간</span><span class="tag must">꼭 먹기</span></div>
+              <h3 class="item-title">다카야마 도착 · 미야카와 아침시장 &amp; 옛거리</h3>
+              <div class="cost-line">
+                <span class="cost cash"><b class="pay cash">현금</b><span>점심 자유식 + 로쿠쥬반 꼬치 · 2인 약 4,000~5,000엔 (현금·QR)</span></span>
+              </div>
+              <div class="menu-box"><strong>로쿠쥬반 (六拾番)</strong> 히다규 꼬치 명물 · 옛거리(古い町並み) 上三之町60, 十六銀行高山支店 교차로 맞은편 — A5 특상 로스 1,000엔 · 소금 살코기 800엔 · 토로니 온센타마고 1,000엔 · 토로니 900엔</div>
+              <p class="desc">미야카와 아침시장·옛거리를 둘러보고 점심은 자유식이에요. 14:00 시라카와고로 출발하니 그 전에 먹고 모이세요. 로쿠쥬반은 10:00~16:30(수요일 휴무 · 1/11 월요일은 영업일, 겨울철엔 시간 변동·불시 휴무 가능) · 테이크아웃 전문(먹는 자리 없음) · 카드 불가, 현금·QR 결제. 주문하면 그 자리에서 바로 구워 줘요.</p>
+            </div>
+          </div>
+          <div class="card-actions">
+            <a class="btn-link" href="https://maps.google.com/?cid=2083094583397186401&amp;g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg> 지도 열기</a>
+          </div>
+        </article>
+        <article class="card" data-id="d3_shirakawa">
+          <div class="card-row">
+            <button type="button" class="check-btn" data-check="d3_shirakawa" aria-label="시라카와고 · 합장촌 자유관광 &amp; 겨울 한정 라이트업 완료 체크"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></button>
+            <div class="card-main">
+              <div class="meta-line"><span class="time">15:00~19:00</span><span class="tag must">라이트업</span></div>
+              <h3 class="item-title">시라카와고 · 합장촌 자유관광 &amp; 겨울 한정 라이트업</h3>
+              <div class="menu-box"><strong>포함</strong> 이로리 히다규 정식 석식 · 시라카와고 마을 입장권</div>
+              <p class="desc">합장촌 자유관광 후 이로리 히다규 정식 석식, 이어서 겨울 한정 라이트업을 감상해요. 라이트업 시간대에는 전망대 입장 불가예요. 약 4시간 야외 일정(눈·비 80% 예보)이라 핫팩·장갑·방수 신발·접이식 우산·얇은 목도리를 챙기세요.</p>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-id="d3_return">
+          <div class="card-row">
+            <button type="button" class="check-btn" data-check="d3_return" aria-label="나고야 출발 → 21:30 사카에역 도착 완료 체크"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></button>
+            <div class="card-main">
+              <div class="meta-line"><span class="time">19:00→21:30</span><span class="tag">귀환</span></div>
+              <h3 class="item-title">나고야 출발 → 21:30 사카에역 도착</h3>
+              <p class="desc">폭설·도로 정체 시 지연될 수 있어요. 도착하면 아래 &lsquo;복귀 후 영업 체크&rsquo;로 저녁 식당 영업 여부를 확인하세요.</p>
             </div>
           </div>
         </article>
         <article class="card" data-id="d3_dinner">
           <div class="card-row">
-            <button type="button" class="check-btn" data-check="d3_dinner" aria-label="미센(味仙) 야바점 · 원조 대만라멘 완료 체크"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></button>
+            <button type="button" class="check-btn" data-check="d3_dinner" aria-label="미센(味仙) 야바점 · 원조 대만라멘 (야식) 완료 체크"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></button>
             <div class="card-main">
-              <div class="meta-line"><span class="time">저녁 (투어 복귀 후)</span><span class="tag must">명물 라멘</span></div>
-              <h3 class="item-title">미센(味仙) 야바점 · 원조 대만라멘</h3>
+              <div class="meta-line"><span class="time">21:30~22:00 복귀 후</span><span class="tag must">야식</span></div>
+              <h3 class="item-title">미센(味仙) 야바점 · 원조 대만라멘 (야식)</h3>
               <div class="cost-line">
-                <span class="cost card"><b class="pay card">카드</b><span>台湾ラーメン 850엔~ (카드·QR · 교통계 IC 불가)</span></span>
+                <span class="cost card"><b class="pay card">카드</b><span>야식 2인 약 1,500~2,500엔 (배부르면 미니 2개~ · 2인 1그릇)</span></span>
               </div>
-              <div class="menu-box"><strong>대표 메뉴</strong> 원조 台湾ラーメン 850엔 (미니 460엔) · 台湾ラーメン(アメリカン, 덜 맵게) 850엔 · 안 매운 ラーメン 700엔 · 手羽先 600엔 · 青菜炒め 830엔 · ニンニクチャーハン 990엔</div>
-              <p class="desc">사카에역에서 도보 약 13분(지하철로 한 정거장 矢場町역 4번 출구 도보 7분), 오스 3-6-3. 1/11(월·공휴일) 저녁 17:00~翌1:00 (L.O. 翌0:30) 영업하고 화요일 휴무라, 1/12(화)엔 못 가니 오늘 저녁이 유일한 기회예요. 시라카와고 투어 복귀가 늦어도 여유 있어요. 台湾ラーメン은 꽤 매워서 매운 걸 못 드시면 덜 매운 'アメリカン'(850엔)이나 안 매운 'ラーメン'(700엔)을 고르세요. 줄이 길면 24시간 一蘭 名古屋栄店(栄역 8번 출구 도보 6분) 대안. 카드(VISA·Master·JCB·AMEX·Diners)·PayPay·라쿠텐페이 OK, 교통계 IC 불가.</p>
+              <div class="menu-box"><strong>복귀 후 영업</strong> 1/11(월·성인의 날) 17:00~翌1:00 · L.O. 翌0:30 → 21:30~22:00 복귀도, 폭설로 22:30 도착도 여유 있어요.</div>
+              <div class="menu-box"><strong>대표 메뉴</strong> 미니 台湾ラーメン 460엔 · 원조 台湾ラーメン 850엔 · 台湾ラーメン(アメリカン, 덜 맵게) 850엔 · 안 매운 ラーメン 700엔 · 手羽先 600엔 · 青菜炒め 830엔 · ニンニクチャーハン 990엔</div>
+              <p class="desc">투어에 <strong>히다규 정식 석식이 포함</strong>돼 배가 불러요 → 야식/2차로 가볍게, 미니 대만라멘 460엔 2개 또는 2인 1그릇이면 딱 좋아요. 사카에역에서 도보 약 13분(지하철 한 정거장 矢場町역 4번 출구 도보 7분), 오스 3-6-3. 화요일 휴무라 1/12(화)엔 못 가요. 台湾ラーメン은 꽤 매워서 매운 걸 못 드시면 덜 매운 'アメリカン'(850엔)이나 안 매운 'ラーメン'(700엔)을 고르세요. 카드(VISA·Master·JCB·AMEX·Diners)·PayPay·라쿠텐페이 OK, 교통계 IC 불가.</p>
             </div>
           </div>
           <div class="card-actions">
             <a class="btn-link" href="https://maps.google.com/?cid=16737723767110731292&amp;g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg> 지도 열기</a>
             <a class="btn-link" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E6%A0%84%E9%A7%85&amp;destination=%E7%9F%A2%E5%A0%B4%E5%91%B3%E4%BB%99&amp;travelmode=transit" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"></polygon></svg> 구글맵 길찾기 · 사카에역→미센</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-row">
+            <div class="card-main">
+              <div class="meta-line"><span class="time">21:30~22:00 복귀 후</span><span class="tag">영업 체크</span></div>
+              <h3 class="item-title">복귀 후(21:30~22:00) 영업 체크</h3>
+              <div class="menu-box"><strong>영업 중</strong> 미센(矢場味仙) — 1/11(월·성인의 날) 17:00~翌1:00 · L.O. 翌0:30 (공식 예약 페이지 기준, 브랜드 사이트는 翌0:45) → 22:00~22:30 도착도 여유. 1/12(화)는 휴무.</div>
+              <div class="menu-box"><strong>영업 중</strong> 一蘭 名古屋栄店 — 24시간 · 연중무휴 (1/12 07:30~09:30만 임시 휴무). 栄역 8번 출구 도보 6분 · 22시 이후는 심야요금.</div>
+              <div class="menu-box"><strong>영업 중</strong> 돈키호테 사카에 본점 — 24시간 · 연중무휴. 놓친 쇼핑·컬러렌즈 보충 가능.</div>
+              <div class="menu-box"><strong>마감</strong> 야마모토야 혼텐 사카에혼마치토리점 — 일~목 11:00~22:00 · L.O. 21:30 (금·토는 24:00) → 복귀 후엔 불가. 1/10 저녁으로 이미 배치했어요.</div>
+            </div>
           </div>
         </article>
       </div>
@@ -1160,14 +1253,14 @@
         </article>
         <article class="card" data-id="d4_train">
           <div class="card-row">
-            <button type="button" class="check-btn" data-check="d4_train" aria-label="사카에역(숙소 앞) → 중부국제공항(NGO) 완료 체크"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></button>
+            <button type="button" class="check-btn" data-check="d4_train" aria-label="사카에역(숙소 앞) → 주부 국제공항(센트레아 · セントレア / Centrair, NGO) 완료 체크"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></button>
             <div class="card-main">
               <div class="meta-line"><span class="time">14:46→15:43</span><span class="tag must">열차</span></div>
-              <h3 class="item-title">사카에역(숙소 앞) → 중부국제공항(NGO)</h3>
+              <h3 class="item-title">사카에역(숙소 앞) → 주부 국제공항(센트레아 · セントレア / Centrair, NGO)</h3>
               <div class="cost-line">
                 <span class="cost cash"><b class="pay cash">현금</b><span>특급 1,150엔 / 뮤스카이 1,600엔</span></span>
               </div>
-              <p class="desc">추천: 14:46 사카에(메이조센 1번선) → 가나야마 14:55/15:05(메이테츠 특급 3번선) → 15:43 도착 (1,150엔). 빠른 뮤스카이는 14:37 출발 → 15:24 도착 (1,600엔).</p>
+              <p class="desc">추천: 14:46 사카에(메이조센 1번선) → 가나야마 14:55/15:05(메이테츠 특급 3번선) → 15:43 센트레아 도착 (1,150엔). 빠른 뮤스카이는 14:37 출발 → 15:24 센트레아 도착 (1,600엔). 하차역 표지판·열차 전광판에는 セントレア / Centrair로 표시돼요.</p>
             </div>
           </div>
           <div class="card-actions">
@@ -1177,11 +1270,11 @@
         </article>
         <article class="card" data-id="d4_flight">
           <div class="card-row">
-            <button type="button" class="check-btn" data-check="d4_flight" aria-label="중부국제공항(NGO) 출발 완료 체크"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></button>
+            <button type="button" class="check-btn" data-check="d4_flight" aria-label="주부 국제공항(센트레아 · セントレア / Centrair, NGO) 출발 완료 체크"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></button>
             <div class="card-main">
               <div class="meta-line"><span class="time">17:50</span><span class="tag">출발</span></div>
-              <h3 class="item-title">중부국제공항(NGO) 출발</h3>
-              <p class="desc">출발 약 2시간 전 도착 일정이라 여유 있어요.</p>
+              <h3 class="item-title">주부 국제공항(센트레아 · セントレア / Centrair, NGO) 출발</h3>
+              <p class="desc">출발 약 2시간 전 도착 일정이라 여유 있어요. 공항 표지판·열차 전광판에는 セントレア / Centrair로 표시돼요.</p>
             </div>
           </div>
         </article>
@@ -1196,10 +1289,10 @@
       <div class="bud-stack">
         <section class="bud-card">
           <h3 class="bud-title">필수 현금 합계</h3>
-          <div class="bud-pair"><div class="bud-row"><span class="k">2인 합계</span><span class="v">약 29,800엔</span></div>
-          <p class="bud-note">하루 평균 약 7,450엔</p></div>
+          <div class="bud-pair"><div class="bud-row"><span class="k">2인 합계</span><span class="v">약 26,800~27,800엔</span></div>
+          <p class="bud-note">하루 평균 약 6,700~6,950엔</p></div>
           <p class="bud-note"><strong>택시·간식·예비비 포함 40,000~50,000엔 환전 추천</strong></p>
-          <p class="bud-note">1인 참고: 약 14,900엔 (예비 포함 20,000엔 권장 · 하루 평균 ~5,000엔)</p>
+          <p class="bud-note">1인 참고: 약 13,400~13,900엔 (예비 포함 20,000엔 권장 · 하루 평균 ~3,400~3,500엔)</p>
         </section>
         <section class="bud-card">
           <h3 class="bud-title">일별 예상 경비 (2인)</h3>
@@ -1216,10 +1309,10 @@
             <p class="bud-note">1인 약 11,000~14,000엔 · 무하 향수 1병(8~13mL 3,960~6,930엔) 포함 · 40mL(14,960엔)면 2인 약 44,000엔</p>
           </div>
           <div class="bud-pair">
-            <div class="bud-row"><span class="k">1/11 (월·공휴일) · 현금</span><span class="v">약 7,000엔</span></div>
-            <p class="bud-note">(1인 3,500엔) · 시라카와고 간식·점심·기념품·동전</p>
-            <div class="bud-row"><span class="k">1/11 (월·공휴일) · 카드</span><span class="v">약 3,200~4,000엔</span></div>
-            <p class="bud-note">1인 약 1,600~2,000엔 · 미센 台湾ラーメン 850엔 + 곁들임</p>
+            <div class="bud-row"><span class="k">1/11 (월·공휴일) · 현금</span><span class="v">약 4,000~5,000엔</span></div>
+            <p class="bud-note">(1인 2,000~2,500엔) · 다카야마 점심 자유식 + 로쿠쥬반 히다규 꼬치 (현금/QR · 투어 석식 포함)</p>
+            <div class="bud-row"><span class="k">1/11 (월·공휴일) · 카드</span><span class="v">약 1,500~2,500엔</span></div>
+            <p class="bud-note">1인 약 750~1,250엔 · 미센 야식 (배부르면 미니 2개~ · 2인 1그릇)</p>
           </div>
           <div class="bud-pair">
             <div class="bud-row"><span class="k">1/12 (화) · 현금</span><span class="v">약 6,200엔</span></div>
@@ -1279,7 +1372,7 @@ const DEFAULT_CHECKLIST = [
   { id: "c_passport", text: "여권 챙기기 (돈키호테 5,000엔↑ 10% 면세)" },
   { id: "c_lens_info", text: "메롯(melotte) 렌즈 도수 메모해 두기" },
   { id: "c_mucha", text: "1/10 @cosme NAGOYA 무하 체리 초콜릿 향수 확인" },
-  { id: "c_shirakawa_shoes", text: "시라카와고용 미끄럼 방지 신발" },
+  { id: "c_shirakawa_shoes", text: "시라카와고 방수 신발 · 접이식 우산 · 얇은 목도리" },
   { id: "c_hotpack", text: "핫팩 · 장갑 · 방한용품" },
   { id: "c_perfume_pack", text: "향수 위탁 수하물 포장용 옷/완충재" },
   { id: "c_esim", text: "eSIM / 포켓와이파이 · 돼지코(110V)" },
