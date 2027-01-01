@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>나고야 3박 4일</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<meta name="theme-color" content="#0f162b">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="나고야 3박 4일">
 <style>
   :root {
     --bg: #f7f5f0;
@@ -345,8 +353,8 @@
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    min-height: 36px;
-    padding: 0 12px;
+    min-height: 44px;
+    padding: 0 13px;
     border-radius: 8px;
     border: 1px solid var(--line);
     background: var(--surface);
@@ -643,6 +651,95 @@
   @media (prefers-reduced-motion: reduce) {
     * { transition: none !important; }
   }
+
+  [hidden] { display: none !important; }
+
+  /* Route summary chips */
+  .route-summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-top: 8px;
+    padding: 9px 10px;
+    border-radius: var(--radius-sm);
+    background: var(--accent-soft);
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .route-summary .rs-label {
+    width: 100%;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  .route-summary .rs-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+  }
+
+  .route-summary .rs-arrow {
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  .line-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex: 0 0 auto;
+  }
+  .line-dot.tsurumai { background: #00afef; }
+  .line-dot.meijo { background: #9e7fb9; }
+
+  /* Route guide link list */
+  .link-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .btn-link.link-row {
+    width: 100%;
+    min-height: 52px;
+    padding: 9px 12px;
+    gap: 8px;
+    align-items: center;
+    text-align: left;
+  }
+
+  .btn-link.link-row svg {
+    flex: 0 0 auto;
+    color: var(--accent);
+  }
+
+  .link-row .lt {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 0;
+  }
+
+  .link-row .lt strong {
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+
+  .link-row .lt span {
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--ink-muted);
+  }
+
 </style>
 </head>
 <body>
@@ -672,7 +769,7 @@
         <line x1="12" y1="8" x2="12" y2="12"></line>
         <line x1="12" y1="16" x2="12.01" y2="16"></line>
       </svg>
-      <span>1/11(월)은 일본 <strong>성인의 날(3연휴)</strong>이고, 1/12(화)는 <strong>아츠타 호라이켄 휴무</strong>예요. 히츠마부시는 1/10(일)에 드세요.</span>
+      <span>1/11(월)은 일본 <strong>성인의 날(3연휴)</strong>이고, 1/12(화)는 <strong>아츠타 호라이켄·미센(矢場味仙) 휴무</strong>예요. 히츠마부시는 1/10(일), 라멘은 1/11(월) 저녁에 드세요.</span>
     </div>
 
     <div class="progress-wrap">
@@ -683,329 +780,501 @@
 
   <nav class="tabs" id="tabs" aria-label="일정 탭"></nav>
 
-  <main id="content"></main>
+  <main id="content">
+
+    <section class="day-panel" data-panel="d1" data-tab="1/9 토">
+      <div class="day-header">
+        <h2 class="day-title">1/9 (토) · 도착 &amp; 톤파치·돈키호테</h2>
+        <p class="day-sub">16:50 도착 → 가나야마역 → 츠루마이 톤파치 → 사카에 체크인</p>
+      </div>
+      <div class="day-budget">
+        <div class="db-caption">이 날 예상 경비 · <strong>2인 기준</strong> (괄호는 1인 금액 · 항목 배지는 1인 단가)</div>
+        <div class="db-row"><span class="pay cash">현금</span><strong class="db-amount">약 8,200엔</strong><span class="db-note">(1인 4,100엔)</span> <span class="db-note">택시 이용 시 +1,500~1,900엔</span></div>
+        <div class="db-row"><span class="pay card">카드</span><span class="db-note">돈키호테 사카에 본점 쇼핑액 별도 (5,000엔↑ 면세)</span></div>
+      </div>
+      <div class="timeline">
+        <article class="card" data-id="d1_arr">
+          <div class="card-row">
+            <button type="button" class="check-btn" data-check="d1_arr" aria-label="중부국제공항(NGO) 도착 완료 체크"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></button>
+            <div class="card-main">
+              <div class="meta-line"><span class="time">16:50</span><span class="tag">공항</span></div>
+              <h3 class="item-title">중부국제공항(NGO) 도착</h3>
+              <p class="desc">입국·수하물 수령 후 바로 메이테츠 공항철도역으로 이동해요.</p>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-id="d1_train">
+          <div class="card-row">
+            <button type="button" class="check-btn" data-check="d1_train" aria-label="공항 → 가나야마(金山)역 → 츠루마이역 완료 체크"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></button>
+            <div class="card-main">
+              <div class="meta-line"><span class="time">18:07→18:31</span><span class="tag">열차</span></div>
+              <h3 class="item-title">공항 → 가나야마(金山)역 → 츠루마이역</h3>
+              <div class="cost-line">
+                <span class="cost cash"><b class="pay cash">현금</b><span>뮤스카이 1,360엔 (특급 일반차 910엔) + JR 츠루마이 160엔</span></span>
+                <span class="cost cash"><b class="pay cash">현금</b><span>코인락커 예비 ~500엔</span></span>
+              </div>
+              <p class="desc">메이테츠 뮤스카이 18:07 → 가나야마 18:31 (24분 · 기본 910엔 + 뮤티켓 450엔 = 1,360엔) 또는 특급 일반차 18:17 → 가나야마 18:49 (32분 · 910엔, 추가권 없음). 놓치면 다음 뮤스카이 18:37 → 19:01이에요. 가나야마역에서 JR 주오선(중앙선 · 1번선 · 다지미/나카쓰가와 방면)으로 갈아타 1정거장(약 3분 · 160엔) 타면 츠루마이역에 도착해요. IC카드(스이카·이코카·마나카) 하나로 메이테츠·JR 둘 다 탈 수 있고, 뮤스카이는 뮤티켓을 따로 사서 타면 돼요.</p>
+            </div>
+          </div>
+          <div class="card-actions">
+            <a class="btn-link" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E4%B8%AD%E9%83%A8%E5%9B%BD%E9%9A%9B%E7%A9%BA%E6%B8%AF%20%E3%82%BB%E3%83%B3%E3%83%88%E3%83%AC%E3%82%A2&amp;destination=%E9%87%91%E5%B1%B1%E9%A7%85&amp;travelmode=transit" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"></polygon></svg> 구글맵 길찾기 · 공항→가나야마</a>
+            <a class="btn-link" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E9%87%91%E5%B1%B1%E9%A7%85&amp;destination=%E9%B6%B4%E8%88%9E%E9%A7%85&amp;travelmode=transit" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"></polygon></svg> 구글맵 길찾기 · 가나야마→츠루마이</a>
+            <a class="btn-link" href="https://www.google.com/maps/@35.1681,136.9066,13z/data=!5m1!1e2" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg> 구글맵 노선도</a>
+          </div>
+        </article>
+        <article class="card" data-id="d1_tonpachi">
+          <div class="card-row">
+            <button type="button" class="check-btn" data-check="d1_tonpachi" aria-label="톤파치 (とん八) 완료 체크"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></button>
+            <div class="card-main">
+              <div class="meta-line"><span class="time">~19:00</span><span class="tag">맛집</span></div>
+              <h3 class="item-title">톤파치 (とん八)</h3>
+              <div class="cost-line">
+                <span class="cost cash"><b class="pay cash">현금</b><span>정식 1,800~1,850엔 · 현금 전용</span></span>
+              </div>
+              <div class="menu-box"><strong>대표 메뉴</strong> 미소돈카츠 정식 (1,800엔) · 미소히레카츠 정식 (1,850엔) · 미소카츠 덮밥 (1,300엔)</div>
+              <p class="desc">츠루마이역 6번 출구 도보 5분. 저녁 17:00~20:00 L.O. 오카자키 핫쵸미소(무첨가) 수제 소스. 현금 전용 · 예약 불가 · 17석(대기 있음). 일·화 휴무, 공휴일은 점심만 영업해 1/9(토) 저녁이 유일한 기회예요. 큰 캐리어는 츠루마이·가나야마역 코인락커 참고.</p>
+            </div>
+          </div>
+          <div class="card-actions">
+            <a class="btn-link" href="https://maps.app.goo.gl/DHm2HyNmFVTpk9Re8?g_st=akt" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg> 지도 열기</a>
+          </div>
+        </article>
+        <article class="card" data-id="d1_move">
+          <div class="card-row">
+            <button type="button" class="check-btn" data-check="d1_move" aria-label="톤파치 → 숙소 가는 길 완료 체크"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></button>
+            <div class="card-main">
+              <div class="meta-line"><span class="time">저녁 후</span><span class="tag">이동</span></div>
+              <h3 class="item-title">톤파치 → 숙소 가는 길</h3>
+              <div class="cost-line">
+                <span class="cost cash"><b class="pay cash">현금</b><span>지하철 210엔 (택시 이용 시 1,500~1,900엔)</span></span>
+              </div>
+              <p class="desc">① 지하철(약 10분 · 210엔): 츠루마이역(도보 5분) → 츠루마이선(가미오타이·이누야마 방면) 1정거장 → 가미마에즈역에서 메이조선(사카에·오스간 방면) 환승 → 2정거장 사카에역 하차 → 도보 5~7분이에요. ② 택시: 큰 캐리어가 있거나 피곤하면 톤파치 앞에서 바로 타세요. 약 10~15분, 1,500~1,900엔 안팎(미터 기준 대략치). IC카드(스이카·이코카·마나카)는 지하철에서도 그대로 태그하면 돼요.</p>
+              <div class="route-summary">
+                <span class="rs-label">환승 한눈에</span>
+                <span class="rs-chip"><span class="line-dot tsurumai"></span>츠루마이선(파란색) 1정거장</span>
+                <span class="rs-arrow" aria-hidden="true">→</span>
+                <span class="rs-chip">가미마에즈 환승</span>
+                <span class="rs-arrow" aria-hidden="true">→</span>
+                <span class="rs-chip"><span class="line-dot meijo"></span>메이조선(보라색) 3정거장</span>
+                <span class="rs-arrow" aria-hidden="true">→</span>
+                <span class="rs-chip">사카에 하차</span>
+              </div>
+            </div>
+          </div>
+          <div class="card-actions">
+            <a class="btn-link" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E3%81%A8%E3%82%93%E5%85%AB%20%E9%B6%B4%E8%88%9E&amp;destination=%E6%A0%84%E9%A7%85&amp;travelmode=transit" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"></polygon></svg> 구글맵 길찾기 · 톤파치→숙소</a>
+            <a class="btn-link" href="https://www.google.com/maps/@35.1681,136.9066,13z/data=!5m1!1e2" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg> 구글맵 노선도</a>
+          </div>
+        </article>
+        <article class="card" data-id="d1_hotel">
+          <div class="card-row">
+            <button type="button" class="check-btn" data-check="d1_hotel" aria-label="사카에역 숙소 체크인 완료 체크"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></button>
+            <div class="card-main">
+              <div class="meta-line"><span class="time">~20:00</span><span class="tag">숙소</span></div>
+              <h3 class="item-title">사카에역 숙소 체크인</h3>
+              <p class="desc">짐 풀고 가볍게 저녁 먹으러 나가기 좋은 시간이에요.</p>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-id="d1_dinner1">
+          <div class="card-row">
+            <button type="button" class="check-btn" data-check="d1_dinner1" aria-label="야마모토야 혼텐 사카에혼마치토리점 완료 체크"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></button>
+            <div class="card-main">
+              <div class="meta-line"><span class="time">대안 ①</span><span class="tag">맛집</span></div>
+              <h3 class="item-title">야마모토야 혼텐 사카에혼마치토리점</h3>
+              <div class="cost-line">
+                <span class="cost card"><b class="pay card">카드</b><span>미소니코미 우동 1,397엔~ (카드·현금)</span></span>
+              </div>
+              <div class="menu-box"><strong>대표 메뉴</strong> 미소니코미 우동 (진한 아카미소 뚝배기 우동 · 1,397엔~)</div>
+              <p class="desc">톤파치 대기·마감 실패 시 대안(1/10 저녁 본 일정과 같은 집). 일~목 11:00~22:00 (L.O. 21:30) · 금·토 11:00~24:00 (L.O. 23:30) · 연중무휴. 추운 1월 밤에 뜨끈하게 먹기 좋아요.</p>
+            </div>
+          </div>
+          <div class="card-actions">
+            <a class="btn-link" href="https://maps.google.com/?cid=15256585042178209479&amp;g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg> 지도 열기</a>
+            <a class="btn-link" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E6%A0%84%E9%A7%85&amp;destination=%E5%B1%B1%E6%9C%AC%E5%B1%8B%E6%9C%AC%E5%BA%97%20%E6%A0%84%E6%9C%AC%E7%94%BA%E9%80%9A%E5%BA%97&amp;travelmode=transit" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"></polygon></svg> 구글맵 길찾기 · 사카에역→야마모토야</a>
+          </div>
+        </article>
+        <article class="card" data-id="d1_dinner2">
+          <div class="card-row">
+            <button type="button" class="check-btn" data-check="d1_dinner2" aria-label="세카이노 야마짱 혼텐 완료 체크"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></button>
+            <div class="card-main">
+              <div class="meta-line"><span class="time">대안 ②</span><span class="tag">맛집</span></div>
+              <h3 class="item-title">세카이노 야마짱 혼텐</h3>
+              <div class="menu-box"><strong>대표 메뉴</strong> 환상의 테바사키 (후추향 닭날개 튀김)</div>
+              <p class="desc">톤파치 대기·마감 실패 시 대안(야식). 토 15:00~00:15 (평일 16:00~23:15 · 일 15:00~23:15). 맥주 한잔 곁들이기 좋아요.</p>
+            </div>
+          </div>
+          <div class="card-actions">
+            <a class="btn-link" href="https://maps.google.com/?cid=6247528068591419659&amp;g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg> 지도 열기</a>
+          </div>
+        </article>
+        <article class="card" data-id="d1_oasis">
+          <div class="card-row">
+            <button type="button" class="check-btn" data-check="d1_oasis" aria-label="오아시스 21 완료 체크"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></button>
+            <div class="card-main">
+              <div class="meta-line"><span class="time">야경</span><span class="tag">산책</span></div>
+              <h3 class="item-title">오아시스 21</h3>
+              <p class="desc">매일 06:00~23:00. 숙소 근처에서 물의 우주선 야경 보고 들어오면 딱이에요.</p>
+            </div>
+          </div>
+          <div class="card-actions">
+            <a class="btn-link" href="https://maps.google.com/?cid=6106570356913046486&amp;g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg> 지도 열기</a>
+          </div>
+        </article>
+        <article class="card" data-id="d1_donki">
+          <div class="card-row">
+            <button type="button" class="check-btn" data-check="d1_donki" aria-label="돈키호테 사카에 본점 (24시간) 완료 체크"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></button>
+            <div class="card-main">
+              <div class="meta-line"><span class="time">밤 쇼핑</span><span class="tag must">필수 쇼핑</span></div>
+              <h3 class="item-title">돈키호테 사카에 본점 (24시간)</h3>
+              <div class="cost-line">
+                <span class="cost card"><b class="pay card">카드</b><span>5,000엔↑ 면세 · 쇼핑액 별도</span></span>
+              </div>
+              <div class="menu-box"><strong>구매</strong> 메롯(melotte) 컬러렌즈 (품절 시 모락 MOLAK)</div>
+              <p class="desc">2층 컬러렌즈 코너. 여권 챙기면 5,000엔 이상 10% 면세. 메롯 재고·도수는 현장에서 확인하세요.</p>
+            </div>
+          </div>
+          <div class="card-actions">
+            <a class="btn-link" href="https://maps.google.com/?cid=9054236104770801935&amp;g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg> 지도 열기</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="day-panel" data-panel="d2" data-tab="1/10 일">
+      <div class="day-header">
+        <h2 class="day-title">1/10 (일) · @cosme &amp; 오스 미식 데이</h2>
+        <p class="day-sub">화요일 휴무 피해 히츠마부시까지 완벽 클리어</p>
+      </div>
+      <div class="day-budget">
+        <div class="db-caption">이 날 예상 경비 · <strong>2인 기준</strong> (괄호는 1인 금액 · 항목 배지는 1인 단가)</div>
+        <div class="db-row"><span class="pay cash">현금</span><strong class="db-amount">약 8,400엔</strong><span class="db-note">(1인 4,200엔)</span></div>
+        <div class="db-row"><span class="pay card">카드</span><span class="db-note">약 22,000~28,000엔 (1인 약 11,000~14,000엔 · 무하 향수 1병 8~13mL 포함 · 40mL면 2인 약 44,000엔)</span></div>
+      </div>
+      <div class="timeline">
+        <article class="card" data-id="d2_komeda">
+          <div class="card-row">
+            <button type="button" class="check-btn" data-check="d2_komeda" aria-label="코메다 커피 BINO 사카에점 완료 체크"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></button>
+            <div class="card-main">
+              <div class="meta-line"><span class="time">09:00</span><span class="tag">카페</span></div>
+              <h3 class="item-title">코메다 커피 BINO 사카에점</h3>
+              <div class="cost-line">
+                <span class="cost card"><b class="pay card">카드</b><span>모닝 약 600~700엔</span></span>
+              </div>
+              <div class="menu-box"><strong>대표 메뉴</strong> 모닝 서비스 (오전 11시 전 음료 주문 시 토스트 + 삶은달걀/오구라 팥 선택 무료)</div>
+              <p class="desc">매일 07:30~23:00. 나고야 대표 모닝 문화로 아침 시작하기 좋아요.</p>
+            </div>
+          </div>
+          <div class="card-actions">
+            <a class="btn-link" href="https://maps.google.com/?cid=9348175470602895996&amp;g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg> 지도 열기</a>
+          </div>
+        </article>
+        <article class="card" data-id="d2_mucha">
+          <div class="card-row">
+            <button type="button" class="check-btn" data-check="d2_mucha" aria-label="@cosme NAGOYA (게이트타워몰 5층) 완료 체크"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></button>
+            <div class="card-main">
+              <div class="meta-line"><span class="time">10:00</span><span class="tag must">필수 쇼핑</span></div>
+              <h3 class="item-title">@cosme NAGOYA (게이트타워몰 5층)</h3>
+              <div class="cost-line">
+                <span class="cost cash"><b class="pay cash">현금</b><span>지하철 왕복 ~420~480엔</span></span>
+                <span class="cost card"><b class="pay card">카드</b><span>향수 8mL 3,960엔 / 13mL 6,930엔 / 40mL 14,960엔</span></span>
+              </div>
+              <div class="menu-box"><strong>구매</strong> 알폰스 무하 쇼콜라 이데알 체리 초콜릿 1897</div>
+              <p class="desc">일요일도 10:00~20:00. 1/9 톤파치 우선으로 일요일 오전 오픈 맞춰 방문. 사카에에서 지하철 약 15분. 실제 재고는 현장 확인 필요.</p>
+            </div>
+          </div>
+          <div class="card-actions">
+            <a class="btn-link" href="https://maps.google.com/?cid=9709429557293127019&amp;g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg> 지도 열기</a>
+            <a class="btn-link" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E6%A0%84%E9%A7%85&amp;destination=%40cosme%20NAGOYA&amp;travelmode=transit" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"></polygon></svg> 구글맵 길찾기 · 사카에역→@cosme</a>
+            <a class="btn-link" href="https://www.google.com/maps/@35.1681,136.9066,13z/data=!5m1!1e2" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg> 구글맵 노선도</a>
+          </div>
+        </article>
+        <article class="card" data-id="d2_osu">
+          <div class="card-row">
+            <button type="button" class="check-btn" data-check="d2_osu" aria-label="오스칸논 &amp; 오스 상점가 완료 체크"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></button>
+            <div class="card-main">
+              <div class="meta-line"><span class="time">11:15</span><span class="tag">산책</span></div>
+              <h3 class="item-title">오스칸논 &amp; 오스 상점가</h3>
+              <div class="cost-line">
+                <span class="cost cash"><b class="pay cash">현금</b><span>길거리 간식 ~2,000엔</span></span>
+              </div>
+              <p class="desc">매일 06:00~19:00. 사카에에서 걸어 내려가 구경하기 좋아요.</p>
+            </div>
+          </div>
+          <div class="card-actions">
+            <a class="btn-link" href="https://maps.google.com/?cid=2881118202202290152&amp;g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg> 지도 열기</a>
+          </div>
+        </article>
+        <article class="card" data-id="d2_konparu">
+          <div class="card-row">
+            <button type="button" class="check-btn" data-check="d2_konparu" aria-label="곤파루 오스 본점 완료 체크"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></button>
+            <div class="card-main">
+              <div class="meta-line"><span class="time">12:00</span><span class="tag">카페/브런치</span></div>
+              <h3 class="item-title">곤파루 오스 본점</h3>
+              <div class="cost-line">
+                <span class="cost cash"><b class="pay cash">현금</b><span>1,700엔 (에비후라이 산도 1,200엔 + 커피 500엔)</span></span>
+              </div>
+              <div class="menu-box"><strong>대표 메뉴</strong> 에비후라이 산도 (바삭한 새우튀김 샌드위치)</div>
+              <p class="desc">매일 08:00~19:00. 레트로 다방 감성 맛집이에요.</p>
+            </div>
+          </div>
+          <div class="card-actions">
+            <a class="btn-link" href="https://maps.google.com/?cid=12588659716066530604&amp;g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg> 지도 열기</a>
+          </div>
+        </article>
+        <article class="card" data-id="d2_horaiken">
+          <div class="card-row">
+            <button type="button" class="check-btn" data-check="d2_horaiken" aria-label="아츠타 호라이켄 마츠자카야점 완료 체크"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></button>
+            <div class="card-main">
+              <div class="meta-line"><span class="time">14:30~16:00</span><span class="tag must">핵심 맛집</span></div>
+              <h3 class="item-title">아츠타 호라이켄 마츠자카야점</h3>
+              <div class="cost-line">
+                <span class="cost card"><b class="pay card">카드</b><span>히츠마부시 4,950엔</span></span>
+              </div>
+              <div class="menu-box"><strong>대표 메뉴</strong> 히츠마부시 (숯불 장어덮밥 · 그대로 / 양념 / 오차즈케)</div>
+              <p class="desc">주말 브레이크 없음 11:00~20:30. 1/12(화) 휴무라 무조건 오늘 드세요. 3연휴 웨이팅이 길 수 있어요.</p>
+            </div>
+          </div>
+          <div class="card-actions">
+            <a class="btn-link" href="https://maps.google.com/?cid=14830168509557160238&amp;g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg> 지도 열기</a>
+          </div>
+        </article>
+        <article class="card" data-id="d2_udon">
+          <div class="card-row">
+            <button type="button" class="check-btn" data-check="d2_udon" aria-label="야마모토야 혼텐 사카에혼마치토리점 저녁 완료 체크"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></button>
+            <div class="card-main">
+              <div class="meta-line"><span class="time">18:30</span><span class="tag">맛집</span></div>
+              <h3 class="item-title">야마모토야 혼텐 사카에혼마치토리점</h3>
+              <div class="cost-line">
+                <span class="cost card"><b class="pay card">카드</b><span>미소니코미 우동 1,397엔~ (카드·현금)</span></span>
+              </div>
+              <div class="menu-box"><strong>대표 메뉴</strong> 미소니코미 우동 (진한 아카미소 뚝배기 우동) · 1,397엔 / かしわ入り 1,947엔 / 天ぷら入り 2,167엔 / 名古屋コーチン入り 2,299엔</div>
+              <p class="desc">사카에혼마치도리(사카에역 8번 출구·후시미역 5번 출구·야바초역 6번 출구 도보 5분). 일~목 11:00~22:00 (L.O. 21:30) · 금·토 11:00~24:00 (L.O. 23:30) · 연중무휴. 1/9 톤파치(미소카츠)와 겹치지 않게 1/10 저녁을 미소니코미 우동으로 바꿨어요. 카드(VISA·Master·JCB·AMEX)·교통계 IC·QR 결제 OK.</p>
+            </div>
+          </div>
+          <div class="card-actions">
+            <a class="btn-link" href="https://maps.google.com/?cid=15256585042178209479&amp;g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg> 지도 열기</a>
+            <a class="btn-link" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E6%A0%84%E9%A7%85&amp;destination=%E5%B1%B1%E6%9C%AC%E5%B1%8B%E6%9C%AC%E5%BA%97%20%E6%A0%84%E6%9C%AC%E7%94%BA%E9%80%9A%E5%BA%97&amp;travelmode=transit" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"></polygon></svg> 구글맵 길찾기 · 사카에역→야마모토야</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="day-panel" data-panel="d3" data-tab="1/11 월">
+      <div class="day-header">
+        <h2 class="day-title">1/11 (월 · 성인의 날) · 시라카와고</h2>
+        <p class="day-sub">일본 3연휴 공휴일 · 종일 투어 확정</p>
+      </div>
+      <div class="day-budget">
+        <div class="db-caption">이 날 예상 경비 · <strong>2인 기준</strong> (괄호는 1인 금액 · 항목 배지는 1인 단가)</div>
+        <div class="db-row"><span class="pay cash">현금</span><strong class="db-amount">약 7,000엔</strong><span class="db-note">(1인 3,500엔)</span> <span class="db-note">시라카와고 간식·점심·기념품·동전</span></div>
+        <div class="db-row"><span class="pay card">카드</span><span class="db-note">약 3,200~4,000엔 (1인 약 1,600~2,000엔 · 미센 라멘 + 곁들임)</span></div>
+      </div>
+      <div class="timeline">
+        <article class="card" data-id="d3_tour">
+          <div class="card-row">
+            <button type="button" class="check-btn" data-check="d3_tour" aria-label="시라카와고 일일 투어 완료 체크"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></button>
+            <div class="card-main">
+              <div class="meta-line"><span class="time">종일</span><span class="tag must">투어 확정</span></div>
+              <h3 class="item-title">시라카와고 일일 투어</h3>
+              <div class="cost-line">
+                <span class="cost cash"><b class="pay cash">현금</b><span>시라카와고 간식·점심·기념품·동전 약 3,500엔</span></span>
+              </div>
+              <p class="desc">1월은 눈이 많고 영하권이에요. 미끄럼 방지 신발, 핫팩, 장갑, 두꺼운 양말 꼭 챙기세요.</p>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-id="d3_dinner">
+          <div class="card-row">
+            <button type="button" class="check-btn" data-check="d3_dinner" aria-label="미센(味仙) 야바점 · 원조 대만라멘 완료 체크"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></button>
+            <div class="card-main">
+              <div class="meta-line"><span class="time">저녁 (투어 복귀 후)</span><span class="tag must">명물 라멘</span></div>
+              <h3 class="item-title">미센(味仙) 야바점 · 원조 대만라멘</h3>
+              <div class="cost-line">
+                <span class="cost card"><b class="pay card">카드</b><span>台湾ラーメン 850엔~ (카드·QR · 교통계 IC 불가)</span></span>
+              </div>
+              <div class="menu-box"><strong>대표 메뉴</strong> 원조 台湾ラーメン 850엔 (미니 460엔) · 台湾ラーメン(アメリカン, 덜 맵게) 850엔 · 안 매운 ラーメン 700엔 · 手羽先 600엔 · 青菜炒め 830엔 · ニンニクチャーハン 990엔</div>
+              <p class="desc">사카에역에서 도보 약 13분(지하철로 한 정거장 矢場町역 4번 출구 도보 7분), 오스 3-6-3. 1/11(월·공휴일) 저녁 17:00~翌1:00 (L.O. 翌0:30) 영업하고 화요일 휴무라, 1/12(화)엔 못 가니 오늘 저녁이 유일한 기회예요. 시라카와고 투어 복귀가 늦어도 여유 있어요. 台湾ラーメン은 꽤 매워서 매운 걸 못 드시면 덜 매운 'アメリカン'(850엔)이나 안 매운 'ラーメン'(700엔)을 고르세요. 줄이 길면 24시간 一蘭 名古屋栄店(栄역 8번 출구 도보 6분) 대안. 카드(VISA·Master·JCB·AMEX·Diners)·PayPay·라쿠텐페이 OK, 교통계 IC 불가.</p>
+            </div>
+          </div>
+          <div class="card-actions">
+            <a class="btn-link" href="https://maps.google.com/?cid=16737723767110731292&amp;g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg> 지도 열기</a>
+            <a class="btn-link" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E6%A0%84%E9%A7%85&amp;destination=%E7%9F%A2%E5%A0%B4%E5%91%B3%E4%BB%99&amp;travelmode=transit" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"></polygon></svg> 구글맵 길찾기 · 사카에역→미센</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="day-panel" data-panel="d4" data-tab="1/12 화">
+      <div class="day-header">
+        <h2 class="day-title">1/12 (화) · 나고야 성 &amp; 귀국</h2>
+        <p class="day-sub">14:46 사카에 출발 → 15:43 공항 도착 (17:50 비행기)</p>
+      </div>
+      <div class="day-budget">
+        <div class="db-caption">이 날 예상 경비 · <strong>2인 기준</strong> (괄호는 1인 금액 · 항목 배지는 1인 단가)</div>
+        <div class="db-row"><span class="pay cash">현금</span><strong class="db-amount">약 6,200엔</strong><span class="db-note">(1인 3,100엔)</span> <span class="db-note">특급 이용 시 2인 약 5,300엔</span></div>
+        <div class="db-row"><span class="pay card">카드</span><span class="db-note">약 6,000엔~ (1인 약 3,000엔~)</span></div>
+      </div>
+      <div class="timeline">
+        <article class="card" data-id="d4_castle">
+          <div class="card-row">
+            <button type="button" class="check-btn" data-check="d4_castle" aria-label="나고야 성 완료 체크"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></button>
+            <div class="card-main">
+              <div class="meta-line"><span class="time">09:30</span><span class="tag">관광</span></div>
+              <h3 class="item-title">나고야 성</h3>
+              <div class="cost-line">
+                <span class="cost cash"><b class="pay cash">현금</b><span>입장료 1,000엔 (2026.10.01 개정 · 현금 결제)</span></span>
+                <span class="cost cash"><b class="pay cash">현금</b><span>시내 지하철 ~500엔</span></span>
+              </div>
+              <p class="desc">매일 09:00~16:30. 2026.10.01 개정 입장료 성인 1,000엔 · 현금 결제. 오전 산책 코스로 여유롭게 다녀오기 좋아요.</p>
+            </div>
+          </div>
+          <div class="card-actions">
+            <a class="btn-link" href="https://maps.google.com/?cid=13390302821165147767&amp;g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg> 지도 열기</a>
+            <a class="btn-link" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E6%A0%84%E9%A7%85&amp;destination=%E5%90%8D%E5%8F%A4%E5%B1%8B%E5%9F%8E&amp;travelmode=transit" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"></polygon></svg> 구글맵 길찾기 · 사카에역→나고야 성</a>
+            <a class="btn-link" href="https://www.google.com/maps/@35.1681,136.9066,13z/data=!5m1!1e2" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg> 구글맵 노선도</a>
+          </div>
+        </article>
+        <article class="card" data-id="d4_lunch">
+          <div class="card-row">
+            <button type="button" class="check-btn" data-check="d4_lunch" aria-label="사카에역/나고야역 점심 &amp; 기념품 완료 체크"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></button>
+            <div class="card-main">
+              <div class="meta-line"><span class="time">12:00</span><span class="tag">점심</span></div>
+              <h3 class="item-title">사카에역/나고야역 점심 &amp; 기념품</h3>
+              <div class="cost-line">
+                <span class="cost card"><b class="pay card">카드</b><span>점심·카페·면세점 ~3,000엔~</span></span>
+              </div>
+              <p class="desc">아츠타 호라이켄 마츠자카야점은 화요일 휴무예요. 남은 기념품 여유롭게 챙기세요.</p>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-id="d4_pack">
+          <div class="card-row">
+            <button type="button" class="check-btn" data-check="d4_pack" aria-label="숙소 짐 픽업 (향수 포장 확인) 완료 체크"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></button>
+            <div class="card-main">
+              <div class="meta-line"><span class="time">14:00</span><span class="tag">체크</span></div>
+              <h3 class="item-title">숙소 짐 픽업 (향수 포장 확인)</h3>
+              <p class="desc">향수는 파손·액체 규정 대비로 위탁 수하물에 옷으로 두툼하게 감싸 넣으세요.</p>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-id="d4_train">
+          <div class="card-row">
+            <button type="button" class="check-btn" data-check="d4_train" aria-label="사카에역(숙소 앞) → 중부국제공항(NGO) 완료 체크"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></button>
+            <div class="card-main">
+              <div class="meta-line"><span class="time">14:46→15:43</span><span class="tag must">열차</span></div>
+              <h3 class="item-title">사카에역(숙소 앞) → 중부국제공항(NGO)</h3>
+              <div class="cost-line">
+                <span class="cost cash"><b class="pay cash">현금</b><span>특급 1,150엔 / 뮤스카이 1,600엔</span></span>
+              </div>
+              <p class="desc">추천: 14:46 사카에(메이조센 1번선) → 가나야마 14:55/15:05(메이테츠 특급 3번선) → 15:43 도착 (1,150엔). 빠른 뮤스카이는 14:37 출발 → 15:24 도착 (1,600엔).</p>
+            </div>
+          </div>
+          <div class="card-actions">
+            <a class="btn-link" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E6%A0%84%E9%A7%85&amp;destination=%E4%B8%AD%E9%83%A8%E5%9B%BD%E9%9A%9B%E7%A9%BA%E6%B8%AF%20%E3%82%BB%E3%83%B3%E3%83%88%E3%83%AC%E3%82%A2&amp;travelmode=transit" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"></polygon></svg> 구글맵 길찾기 · 사카에역→공항</a>
+            <a class="btn-link" href="https://www.google.com/maps/@35.1681,136.9066,13z/data=!5m1!1e2" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg> 구글맵 노선도</a>
+          </div>
+        </article>
+        <article class="card" data-id="d4_flight">
+          <div class="card-row">
+            <button type="button" class="check-btn" data-check="d4_flight" aria-label="중부국제공항(NGO) 출발 완료 체크"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></button>
+            <div class="card-main">
+              <div class="meta-line"><span class="time">17:50</span><span class="tag">출발</span></div>
+              <h3 class="item-title">중부국제공항(NGO) 출발</h3>
+              <p class="desc">출발 약 2시간 전 도착 일정이라 여유 있어요.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="day-panel" data-panel="budget" data-tab="예산·환전" hidden>
+      <div class="day-header">
+        <h2 class="day-title">예산 · 환전</h2>
+        <p class="day-sub">2인 기준 · 2027-01-01 환율 기준 · 금액은 대략치예요</p>
+      </div>
+      <div class="bud-stack">
+        <section class="bud-card">
+          <h3 class="bud-title">필수 현금 합계</h3>
+          <div class="bud-pair"><div class="bud-row"><span class="k">2인 합계</span><span class="v">약 29,800엔</span></div>
+          <p class="bud-note">하루 평균 약 7,450엔</p></div>
+          <p class="bud-note"><strong>택시·간식·예비비 포함 40,000~50,000엔 환전 추천</strong></p>
+          <p class="bud-note">1인 참고: 약 14,900엔 (예비 포함 20,000엔 권장 · 하루 평균 ~5,000엔)</p>
+        </section>
+        <section class="bud-card">
+          <h3 class="bud-title">일별 예상 경비 (2인)</h3>
+          <div class="bud-pair">
+            <div class="bud-row"><span class="k">1/9 (토) · 현금</span><span class="v">약 8,200엔</span></div>
+            <p class="bud-note">(1인 4,100엔) · 택시 이용 시 +1,500~1,900엔</p>
+            <div class="bud-row"><span class="k">1/9 (토) · 카드</span><span class="v">돈키호테 별도</span></div>
+            <p class="bud-note">1인 쇼핑액 별도 · 5,000엔↑ 면세</p>
+          </div>
+          <div class="bud-pair">
+            <div class="bud-row"><span class="k">1/10 (일) · 현금</span><span class="v">약 8,400엔</span></div>
+            <p class="bud-note">(1인 4,200엔)</p>
+            <div class="bud-row"><span class="k">1/10 (일) · 카드</span><span class="v">약 22,000~28,000엔</span></div>
+            <p class="bud-note">1인 약 11,000~14,000엔 · 무하 향수 1병(8~13mL 3,960~6,930엔) 포함 · 40mL(14,960엔)면 2인 약 44,000엔</p>
+          </div>
+          <div class="bud-pair">
+            <div class="bud-row"><span class="k">1/11 (월·공휴일) · 현금</span><span class="v">약 7,000엔</span></div>
+            <p class="bud-note">(1인 3,500엔) · 시라카와고 간식·점심·기념품·동전</p>
+            <div class="bud-row"><span class="k">1/11 (월·공휴일) · 카드</span><span class="v">약 3,200~4,000엔</span></div>
+            <p class="bud-note">1인 약 1,600~2,000엔 · 미센 台湾ラーメン 850엔 + 곁들임</p>
+          </div>
+          <div class="bud-pair">
+            <div class="bud-row"><span class="k">1/12 (화) · 현금</span><span class="v">약 6,200엔</span></div>
+            <p class="bud-note">(1인 3,100엔) · 특급 이용 시 2인 약 5,300엔</p>
+            <div class="bud-row"><span class="k">1/12 (화) · 카드</span><span class="v">약 6,000엔~</span></div>
+            <p class="bud-note">1인 약 3,000엔~ · 점심·카페·면세점</p>
+          </div>
+        </section>
+        <section class="bud-card">
+          <h3 class="bud-title">50,000엔 권종 분배</h3>
+          <p class="bud-note">2027-01-01 매매기준율 100엔 = 816.24원 기준 약 40.8만 원 · 공항 현찰 환전 시 약 41.5~42만 원</p>
+          <div class="bill-list">
+            <div class="bill-item"><div class="bill-head"><span>10,000엔 × 3장</span><span class="yen">30,000엔</span></div><div class="bill-use">IC카드 충전 · 큰 결제 · 비상용</div></div>
+            <div class="bill-item"><div class="bill-head"><span>5,000엔 × 2장</span><span class="yen">10,000엔</span></div><div class="bill-use">톤파치(2인) · 곤파루 · 식사</div></div>
+            <div class="bill-item"><div class="bill-head"><span>1,000엔 × 10장</span><span class="yen">10,000엔</span></div><div class="bill-use">나고야 성(1,000엔) · 오스 · 시라카와고 간식 · 택시</div></div>
+          </div>
+          <div class="bud-row bud-total"><span class="k">합계</span><span class="v">50,000엔</span></div>
+          <p class="bud-note">5,000엔권이 없으면 10,000엔 × 3장 + 1,000엔 × 20장으로 바꿔도 돼요.</p>
+        </section>
+        <section class="bud-card">
+          <h3 class="bud-title">카드 팁</h3>
+          <p class="bud-note">트래블월렛 없어도 일반 해외결제 카드(VISA · Mastercard 등)로 충분해요.</p>
+        </section>
+        <section class="bud-card" id="route-guide">
+          <h3 class="bud-title">노선도 · 환승 안내</h3>
+          <p class="bud-note">구글맵 대중교통 노선도로 바로 열거나, 아래 공식 노선도 원본(PDF)을 열 수 있어요. PDF는 휴대폰 브라우저나 PDF 뷰어에서 열려요.</p>
+          <div class="link-list">
+            <a class="btn-link link-row" href="https://www.google.com/maps/@35.1681,136.9066,13z/data=!5m1!1e2" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg><span class="lt"><strong>구글맵 나고야 대중교통 노선도</strong><span>구글 지도 대중교통 레이어를 켜고 나고야 중심으로 열기</span></span></a>
+            <a class="btn-link link-row" href="https://aichinow.pref.aichi.jp/assets/otherlan/download/subway_ko.pdf" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg><span class="lt"><strong>지하철 노선도 (한국어)</strong><span>아이치현 공식 주요 철도 노선도 PDF · 지하철·메이테츠 역명 한국어</span></span></a>
+            <a class="btn-link link-row" href="https://www.kotsu.city.nagoya.jp/rp/SUBWAY/routemap.html" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg><span class="lt"><strong>나고야 시영 지하철 노선도</strong><span>나고야시 교통국 공식 페이지 · 노선도 지도·PDF·PNG (일본어)</span></span></a>
+            <a class="btn-link link-row" href="https://www.kotsu.city.nagoya.jp/rp/Jassets/pdf/subway/rosenzu/subwaymap.pdf" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg><span class="lt"><strong>나고야 지하철 노선도 PDF</strong><span>나고야시 교통국 공식 노선도 PDF · 역명 일본어+영어</span></span></a>
+            <a class="btn-link link-row" href="https://kotsu.city.nagoya.jp/rp/Jassets/pdf/lang/city_bus_subway_guide_2026.pdf" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg><span class="lt"><strong>지하철·버스 가이드 PDF (한국어 포함)</strong><span>요금·승차 방법 안내 · 나고야시 교통국 공식</span></span></a>
+            <a class="btn-link link-row" href="https://www.meitetsu.co.jp/train/station_info/" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg><span class="lt"><strong>메이테츠 노선도</strong><span>메이테츠 공식 노선·역 안내 페이지</span></span></a>
+            <a class="btn-link link-row" href="https://www.meitetsu.co.jp/train/station_info/rosenzu.pdf" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg><span class="lt"><strong>메이테츠 노선도 PDF</strong><span>메이테츠 공식 노선도 PDF (2024.03.16 개정판)</span></span></a>
+          </div>
+          <div class="route-summary">
+            <span class="rs-label">숙소(사카에) ↔ 공항 환승 한눈에 · 1/9은 공항→숙소, 1/12는 역순</span>
+            <span class="rs-chip"><span class="line-dot tsurumai"></span>츠루마이선(파란색) 1정거장</span>
+            <span class="rs-arrow" aria-hidden="true">→</span>
+            <span class="rs-chip">가미마에즈 환승</span>
+            <span class="rs-arrow" aria-hidden="true">→</span>
+            <span class="rs-chip"><span class="line-dot meijo"></span>메이조선(보라색) 3정거장</span>
+            <span class="rs-arrow" aria-hidden="true">→</span>
+            <span class="rs-chip">사카에 하차</span>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <div class="day-panel" id="checkPanel" data-panel="check" data-tab="체크리스트" hidden></div>
+
+  </main>
 </div>
 
 <script>
-const DAYS = [
-  {
-    id: "d1",
-    tab: "1/9 토",
-    title: "1/9 (토) · 도착 & 톤파치·돈키호테",
-    sub: "16:50 도착 → 가나야마역 → 츠루마이 톤파치 → 사카에 체크인",
-    budget: {
-      cash: "약 8,200엔",
-      one: "1인 4,100엔",
-      cashNote: "택시 이용 시 +1,500~1,900엔",
-      card: "돈키호테 사카에 본점 쇼핑액 별도 (5,000엔↑ 면세)"
-    },
-    items: [
-      {
-        id: "d1_arr",
-        time: "16:50",
-        tag: "공항",
-        title: "중부국제공항(NGO) 도착",
-        desc: "입국·수하물 수령 후 바로 메이테츠 공항철도역으로 이동해요."
-      },
-      {
-        id: "d1_train",
-        time: "18:07→18:31",
-        tag: "열차",
-        title: "공항 → 가나야마(金山)역 → 츠루마이역",
-        costs: [
-          { type: "cash", text: "뮤스카이 1,360엔 (특급 일반차 910엔) + JR 츠루마이 160엔" },
-          { type: "cash", text: "코인락커 예비 ~500엔" }
-        ],
-        desc: "메이테츠 뮤스카이 18:07 → 가나야마 18:31 (24분 · 기본 910엔 + 뮤티켓 450엔 = 1,360엔) 또는 특급 일반차 18:17 → 가나야마 18:49 (32분 · 910엔, 추가권 없음). 놓치면 다음 뮤스카이 18:37 → 19:01이에요. 가나야마역에서 JR 주오선(중앙선 · 1번선 · 다지미/나카쓰가와 방면)으로 갈아타 1정거장(약 3분 · 160엔) 타면 츠루마이역에 도착해요. IC카드(스이카·이코카·마나카) 하나로 메이테츠·JR 둘 다 탈 수 있고, 뮤스카이는 뮤티켓을 따로 사서 타면 돼요."
-      },
-      {
-        id: "d1_tonpachi",
-        time: "~19:00",
-        tag: "맛집",
-        title: "톤파치 (とん八)",
-        menuLabel: "대표 메뉴",
-        menu: "미소돈카츠 정식 (1,800엔) · 미소히레카츠 정식 (1,850엔) · 미소카츠 덮밥 (1,300엔)",
-        costs: [
-          { type: "cash", text: "정식 1,800~1,850엔 · 현금 전용" }
-        ],
-        desc: "츠루마이역 6번 출구 도보 5분. 저녁 17:00~20:00 L.O. 오카자키 핫쵸미소(무첨가) 수제 소스. 현금 전용 · 예약 불가 · 17석(대기 있음). 일·화 휴무, 공휴일은 점심만 영업해 1/9(토) 저녁이 유일한 기회예요. 큰 캐리어는 츠루마이·가나야마역 코인락커 참고.",
-        map: "https://maps.app.goo.gl/DHm2HyNmFVTpk9Re8?g_st=akt"
-      },
-      {
-        id: "d1_move",
-        time: "저녁 후",
-        tag: "이동",
-        title: "톤파치 → 숙소 가는 길",
-        costs: [
-          { type: "cash", text: "지하철 210엔 (택시 이용 시 1,500~1,900엔)" }
-        ],
-        desc: "① 지하철(약 10분 · 210엔): 츠루마이역(도보 5분) → 츠루마이선(가미오타이·이누야마 방면) 1정거장 → 가미마에즈역에서 메이조선(사카에·오스간 방면) 환승 → 2정거장 사카에역 하차 → 도보 5~7분. ② 택시: 큰 캐리어가 있거나 피곤하면 톤파치 앞에서 바로 타세요. 약 10~15분, 1,500~1,900엔 안팎(미터 기준 대략치). IC카드(스이카·이코카·마나카)는 지하철에서도 그대로 태그하면 돼요."
-      },
-      {
-        id: "d1_hotel",
-        time: "~20:00",
-        tag: "숙소",
-        title: "사카에역 숙소 체크인",
-        desc: "짐 풀고 가볍게 저녁 먹으러 나가기 좋은 시간이에요."
-      },
-      {
-        id: "d1_dinner1",
-        time: "대안 ①",
-        tag: "맛집",
-        title: "야마모토야 혼텐 사카에혼마치토리점",
-        menuLabel: "대표 메뉴",
-        menu: "미소니코미 우동 (진한 아카미소 뚝배기 우동)",
-        desc: "톤파치 대기·마감 실패 시 대안. 금·토 11:00~24:00 (평일·일 ~22:00). 추운 1월 밤에 뜨끈하게 먹기 좋아요.",
-        map: "https://maps.google.com/?cid=15256585042178209479&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
-      },
-      {
-        id: "d1_dinner2",
-        time: "대안 ②",
-        tag: "맛집",
-        title: "세카이노 야마짱 혼텐",
-        menuLabel: "대표 메뉴",
-        menu: "환상의 테바사키 (후추향 닭날개 튀김)",
-        desc: "톤파치 대기·마감 실패 시 대안(야식). 토 15:00~00:15 (평일 16:00~23:15 · 일 15:00~23:15). 맥주 한잔 곁들이기 좋아요.",
-        map: "https://maps.google.com/?cid=6247528068591419659&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
-      },
-      {
-        id: "d1_oasis",
-        time: "야경",
-        tag: "산책",
-        title: "오아시스 21",
-        desc: "매일 06:00~23:00. 숙소 근처에서 물의 우주선 야경 보고 들어오면 딱이에요.",
-        map: "https://maps.google.com/?cid=6106570356913046486&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
-      },
-      {
-        id: "d1_donki",
-        time: "밤 쇼핑",
-        tag: "필수 쇼핑",
-        must: true,
-        title: "돈키호테 사카에 본점 (24시간)",
-        menuLabel: "구매",
-        menu: "메롯(melotte) 컬러렌즈 (품절 시 모락 MOLAK)",
-        costs: [
-          { type: "card", text: "5,000엔↑ 면세 · 쇼핑액 별도" }
-        ],
-        desc: "2층 컬러렌즈 코너. 여권 챙기면 5,000엔 이상 10% 면세. 메롯 재고·도수는 현장에서 확인하세요.",
-        map: "https://maps.google.com/?cid=9054236104770801935&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
-      }
-    ]
-  },
-  {
-    id: "d2",
-    tab: "1/10 일",
-    title: "1/10 (일) · @cosme & 오스 미식 데이",
-    sub: "화요일 휴무 피해 히츠마부시까지 완벽 클리어",
-    budget: {
-      cash: "약 8,400엔",
-      one: "1인 4,200엔",
-      card: "약 22,000~33,000엔 (1인 약 11,000~16,500엔 · 무하 향수 1병 3,960~14,960엔 포함)"
-    },
-    items: [
-      {
-        id: "d2_komeda",
-        time: "09:00",
-        tag: "카페",
-        title: "코메다 커피 BINO 사카에점",
-        menuLabel: "대표 메뉴",
-        menu: "모닝 서비스 (오전 11시 전 음료 주문 시 토스트 + 삶은달걀/오구라 팥 선택 무료)",
-        costs: [
-          { type: "card", text: "모닝 약 600~700엔" }
-        ],
-        desc: "매일 07:30~23:00. 나고야 대표 모닝 문화로 아침 시작하기 좋아요.",
-        map: "https://maps.google.com/?cid=9348175470602895996&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
-      },
-      {
-        id: "d2_mucha",
-        time: "10:00",
-        tag: "필수 쇼핑",
-        must: true,
-        title: "@cosme NAGOYA (게이트타워몰 5층)",
-        menuLabel: "구매",
-        menu: "알폰스 무하 쇼콜라 이데알 체리 초콜릿 1897",
-        costs: [
-          { type: "cash", text: "지하철 왕복 ~420~480엔" },
-          { type: "card", text: "향수 8mL 3,960엔 / 13mL 6,930엔 / 40mL 14,960엔" }
-        ],
-        desc: "일요일도 10:00~20:00. 1/9 톤파치 우선으로 일요일 오전 오픈 맞춰 방문. 사카에에서 지하철 약 15분. 실제 재고는 현장 확인 필요.",
-        map: "https://maps.google.com/?cid=9709429557293127019&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
-      },
-      {
-        id: "d2_osu",
-        time: "11:15",
-        tag: "산책",
-        title: "오스칸논 & 오스 상점가",
-        costs: [
-          { type: "cash", text: "길거리 간식 ~2,000엔" }
-        ],
-        desc: "매일 06:00~19:00. 사카에에서 걸어 내려가 구경하기 좋아요.",
-        map: "https://maps.google.com/?cid=2881118202202290152&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
-      },
-      {
-        id: "d2_konparu",
-        time: "12:00",
-        tag: "카페/브런치",
-        title: "곤파루 오스 본점",
-        menuLabel: "대표 메뉴",
-        menu: "에비후라이 산도 (바삭한 새우튀김 샌드위치)",
-        costs: [
-          { type: "cash", text: "1,700엔 (에비후라이 산도 1,200엔 + 커피 500엔)" }
-        ],
-        desc: "매일 08:00~19:00. 레트로 다방 감성 맛집이에요.",
-        map: "https://maps.google.com/?cid=12588659716066530604&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
-      },
-      {
-        id: "d2_horaiken",
-        time: "14:30~16:00",
-        tag: "핵심 맛집",
-        must: true,
-        title: "아츠타 호라이켄 마츠자카야점",
-        menuLabel: "대표 메뉴",
-        menu: "히츠마부시 (숯불 장어덮밥 · 그대로 / 양념 / 오차즈케)",
-        costs: [
-          { type: "card", text: "히츠마부시 4,950엔" }
-        ],
-        desc: "주말 브레이크 없음 11:00~20:30. 1/12(화) 휴무라 무조건 오늘 드세요. 3연휴 웨이팅이 길 수 있어요.",
-        map: "https://maps.google.com/?cid=14830168509557160238&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
-      },
-      {
-        id: "d2_yabaton",
-        time: "18:30",
-        tag: "맛집",
-        title: "야바톤 야바쵸본점",
-        menuLabel: "대표 메뉴",
-        menu: "와라지 돈카츠 / 미소카츠 (진한 아카미소 소스)",
-        costs: [
-          { type: "card", text: "~1,500~2,000엔" }
-        ],
-        desc: "매일 11:00~21:00. 마츠자카야에서 걸어서 금방이에요. 전날(1/9) 톤파치를 드셨다면 미소카츠 이틀 연속이라 야마모토야 혼텐(미소니코미 우동)·세카이노 야마짱(테바사키)으로 바꿔도 좋아요.",
-        map: "https://maps.google.com/?cid=998878612653937480&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
-      }
-    ]
-  },
-  {
-    id: "d3",
-    tab: "1/11 월",
-    title: "1/11 (월 · 성인의 날) · 시라카와고",
-    sub: "일본 3연휴 공휴일 · 종일 투어 확정",
-    budget: {
-      cash: "약 7,000엔",
-      one: "1인 3,500엔",
-      cashNote: "시라카와고 간식·점심·기념품·동전",
-      card: "약 4,000엔 (1인 약 2,000엔)"
-    },
-    items: [
-      {
-        id: "d3_tour",
-        time: "종일",
-        tag: "투어 확정",
-        must: true,
-        title: "시라카와고 일일 투어",
-        costs: [
-          { type: "cash", text: "시라카와고 간식·점심·기념품·동전 약 3,500엔" }
-        ],
-        desc: "1월은 눈이 많고 영하권이에요. 미끄럼 방지 신발, 핫팩, 장갑, 두꺼운 양말 꼭 챙기세요."
-      },
-      {
-        id: "d3_dinner",
-        time: "저녁",
-        tag: "휴식",
-        title: "사카에역 복귀 후 식사",
-        costs: [
-          { type: "card", text: "~2,000엔" }
-        ],
-        desc: "첫날 못 간 세카이노 야마짱 혼텐(월 16:00~23:15) 또는 야마모토야 혼텐(월 11:00~22:00)으로 마무리하세요."
-      }
-    ]
-  },
-  {
-    id: "d4",
-    tab: "1/12 화",
-    title: "1/12 (화) · 나고야 성 & 귀국",
-    sub: "14:48 사카에 출발 → 15:43 공항 도착 (17:50 비행기)",
-    budget: {
-      cash: "약 6,200엔",
-      one: "1인 3,100엔",
-      cashNote: "특급 이용 시 2인 약 5,200엔",
-      card: "약 6,000엔~ (1인 약 3,000엔~)"
-    },
-    items: [
-      {
-        id: "d4_castle",
-        time: "09:30",
-        tag: "관광",
-        title: "나고야 성",
-        costs: [
-          { type: "cash", text: "입장료 1,000엔 (2026.10.01 개정 · 현금 결제)" },
-          { type: "cash", text: "시내 지하철 ~500엔" }
-        ],
-        desc: "매일 09:00~16:30. 2026.10.01 개정 입장료 성인 1,000엔 · 현금 결제. 오전 산책 코스로 여유롭게 다녀오기 좋아요.",
-        map: "https://maps.google.com/?cid=13390302821165147767&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
-      },
-      {
-        id: "d4_lunch",
-        time: "12:00",
-        tag: "점심",
-        title: "사카에역/나고야역 점심 & 기념품",
-        costs: [
-          { type: "card", text: "점심·카페·면세점 ~3,000엔~" }
-        ],
-        desc: "아츠타 호라이켄 마츠자카야점은 화요일 휴무예요. 남은 기념품 여유롭게 챙기세요."
-      },
-      {
-        id: "d4_pack",
-        time: "14:00",
-        tag: "체크",
-        title: "숙소 짐 픽업 (향수 포장 확인)",
-        desc: "향수는 파손·액체 규정 대비로 위탁 수하물에 옷으로 두툼하게 감싸 넣으세요."
-      },
-      {
-        id: "d4_train",
-        time: "14:48→15:43",
-        tag: "열차",
-        must: true,
-        title: "사카에역 → 중부국제공항(NGO)",
-        costs: [
-          { type: "cash", text: "특급 1,120엔 / 뮤스카이 1,570엔" }
-        ],
-        desc: "추천: 14:48 사카에(메이조센 3번선) → 가나야마 14:55/15:05(메이테츠 특급 3번선) → 15:43 도착 (1,120엔). 빠른 뮤스카이는 14:39 출발 → 15:24 도착 (1,570엔)."
-      },
-      {
-        id: "d4_flight",
-        time: "17:50",
-        tag: "출발",
-        title: "중부국제공항(NGO) 출발",
-        desc: "출발 약 2시간 전 도착 일정이라 여유 있어요."
-      }
-    ]
-  }
-];
-
-const BUDGET = {
-  rateNote: "2027-01-01 매매기준율 100엔 = 816.24원 기준 약 40.8만 원 · 공항 현찰 환전 시 약 41.5~42만 원",
-  total: {
-    amount: "약 29,800엔",
-    who: "2인 합계",
-    note: "하루 평균 약 7,450엔",
-    rec: "택시·간식·예비비 포함 40,000~50,000엔 환전 추천",
-    ref: "1인 참고: 약 14,900엔 (예비 포함 20,000엔 권장 · 하루 평균 ~5,000엔)"
-  },
-  days: [
-    { day: "1/9 (토)", cash: "약 8,200엔", one: "1인 4,100엔", cashNote: "택시 이용 시 +1,500~1,900엔", card: "돈키호테 별도", cardNote: "1인 쇼핑액 별도 · 5,000엔↑ 면세" },
-    { day: "1/10 (일)", cash: "약 8,400엔", one: "1인 4,200엔", card: "약 22,000~33,000엔", cardNote: "1인 약 11,000~16,500엔 · 무하 향수 1병(3,960~14,960엔) 포함" },
-    { day: "1/11 (월·공휴일)", cash: "약 7,000엔", one: "1인 3,500엔", cashNote: "시라카와고 간식·점심·기념품·동전", card: "약 4,000엔", cardNote: "1인 약 2,000엔" },
-    { day: "1/12 (화)", cash: "약 6,200엔", one: "1인 3,100엔", cashNote: "특급 이용 시 2인 약 5,200엔", card: "약 6,000엔~", cardNote: "1인 약 3,000엔~ · 점심·카페·면세점" }
-  ],
-  bills: [
-    { head: "10,000엔 × 3장", amount: "30,000엔", use: "IC카드 충전 · 큰 결제 · 비상용" },
-    { head: "5,000엔 × 2장", amount: "10,000엔", use: "톤파치(2인) · 곤파루 · 식사" },
-    { head: "1,000엔 × 10장", amount: "10,000엔", use: "나고야 성(1,000엔) · 오스 · 시라카와고 간식 · 택시" }
-  ],
-  splitNote: "5,000엔권이 없으면 10,000엔 × 3장 + 1,000엔 × 20장으로 바꿔도 돼요.",
-  cardTip: "트래블월렛 없어도 일반 해외결제 카드(VISA · Mastercard 등)로 충분해요."
-};
-
 const DEFAULT_CHECKLIST = [
   { id: "c_passport", text: "여권 챙기기 (돈키호테 5,000엔↑ 10% 면세)" },
   { id: "c_lens_info", text: "메롯(melotte) 렌즈 도수 메모해 두기" },
@@ -1017,8 +1286,9 @@ const DEFAULT_CHECKLIST = [
   { id: "c_card", text: "트래블카드 / 엔화 현금" }
 ];
 
-const ALL_ITEMS = DAYS.flatMap(d => d.items);
+const PANELS = [...document.querySelectorAll(".day-panel[data-panel]")];
 let activeTab = sessionStorage.getItem("ng_tab") || "d1";
+if (!PANELS.some(p => p.dataset.panel === activeTab)) activeTab = "d1";
 
 function getDone(id) {
   return localStorage.getItem("ng_done_" + id) === "1";
@@ -1043,9 +1313,10 @@ function saveCustomItems(list) {
 
 function updateProgress() {
   const custom = getCustomItems();
-  const total = ALL_ITEMS.length + DEFAULT_CHECKLIST.length + custom.length;
+  const cards = document.querySelectorAll(".card[data-id]");
+  const total = cards.length + DEFAULT_CHECKLIST.length + custom.length;
   let done = 0;
-  for (const it of ALL_ITEMS) if (getDone(it.id)) done++;
+  for (const card of cards) if (getDone(card.dataset.id)) done++;
   for (const it of DEFAULT_CHECKLIST) if (getDone(it.id)) done++;
   for (const it of custom) if (getDone(it.id)) done++;
   const pct = total ? Math.round((done / total) * 100) : 0;
@@ -1055,15 +1326,14 @@ function updateProgress() {
 
 function renderTabs() {
   const nav = document.getElementById("tabs");
-  const allTabs = [...DAYS.map(d => ({ id: d.id, label: d.tab })), { id: "budget", label: "예산·환전" }, { id: "check", label: "체크리스트" }];
   nav.innerHTML = "";
-  for (const t of allTabs) {
+  for (const p of PANELS) {
     const b = document.createElement("button");
     b.type = "button";
-    b.className = "tab" + (activeTab === t.id ? " active" : "");
-    b.textContent = t.label;
+    b.className = "tab" + (activeTab === p.dataset.panel ? " active" : "");
+    b.textContent = p.dataset.tab;
     b.onclick = () => {
-      activeTab = t.id;
+      activeTab = p.dataset.panel;
       sessionStorage.setItem("ng_tab", activeTab);
       renderTabs();
       renderContent();
@@ -1076,173 +1346,27 @@ function checkIcon() {
   return `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
 }
 
-function mapIcon() {
-  return `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>`;
+function syncChecks() {
+  for (const card of document.querySelectorAll(".card[data-id]")) {
+    card.classList.toggle("done", getDone(card.dataset.id));
+  }
 }
 
-function renderDay(day) {
-  const main = document.getElementById("content");
-  main.innerHTML = "";
-
-  const hdr = document.createElement("div");
-  hdr.className = "day-header";
-  hdr.innerHTML = `<h2 class="day-title">${day.title}</h2><p class="day-sub">${day.sub}</p>`;
-  main.appendChild(hdr);
-
-  if (day.budget) {
-    const bd = document.createElement("div");
-    bd.className = "day-budget";
-    let bh = `<div class="db-caption">이 날 예상 경비 · <strong>2인 기준</strong> (괄호는 1인 금액 · 항목 배지는 1인 단가)</div>`;
-    bh += `<div class="db-row"><span class="pay cash">현금</span><strong class="db-amount">${day.budget.cash}</strong><span class="db-note">(${day.budget.one})</span>`;
-    if (day.budget.cashNote) bh += `<span class="db-note">${day.budget.cashNote}</span>`;
-    bh += `</div>`;
-    if (day.budget.card) bh += `<div class="db-row"><span class="pay card">카드</span><span class="db-note">${day.budget.card}</span></div>`;
-    bd.innerHTML = bh;
-    main.appendChild(bd);
-  }
-
-  const list = document.createElement("div");
-  list.className = "timeline";
-
-  for (const item of day.items) {
-    const done = getDone(item.id);
-    const card = document.createElement("article");
-    card.className = "card" + (done ? " done" : "");
-
-    const row = document.createElement("div");
-    row.className = "card-row";
-
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "check-btn";
-    btn.setAttribute("aria-label", item.title + " 완료 체크");
-    btn.innerHTML = checkIcon();
-    btn.onclick = () => {
-      const next = !getDone(item.id);
-      setDone(item.id, next);
-      card.classList.toggle("done", next);
+function bindCardChecks() {
+  for (const btn of document.querySelectorAll(".card[data-id] .check-btn[data-check]")) {
+    btn.addEventListener("click", () => {
+      const id = btn.dataset.check;
+      const next = !getDone(id);
+      setDone(id, next);
+      const card = btn.closest(".card");
+      if (card) card.classList.toggle("done", next);
       updateProgress();
-    };
-
-    const body = document.createElement("div");
-    body.className = "card-main";
-
-    const meta = document.createElement("div");
-    meta.className = "meta-line";
-    meta.innerHTML = `<span class="time">${item.time}</span><span class="tag${item.must ? " must" : ""}">${item.tag}</span>`;
-    body.appendChild(meta);
-
-    const h = document.createElement("h3");
-    h.className = "item-title";
-    h.textContent = item.title;
-    body.appendChild(h);
-
-    if (item.costs && item.costs.length) {
-      const cl = document.createElement("div");
-      cl.className = "cost-line";
-      for (const c of item.costs) {
-        const pill = document.createElement("span");
-        pill.className = "cost " + c.type;
-        const badge = document.createElement("b");
-        badge.className = "pay " + c.type;
-        badge.textContent = c.type === "cash" ? "현금" : "카드";
-        const txt = document.createElement("span");
-        txt.textContent = c.text;
-        pill.appendChild(badge);
-        pill.appendChild(txt);
-        cl.appendChild(pill);
-      }
-      body.appendChild(cl);
-    }
-
-    if (item.menu) {
-      const m = document.createElement("div");
-      m.className = "menu-box";
-      m.innerHTML = `<strong>${item.menuLabel || "대표 메뉴"}</strong> ${item.menu}`;
-      body.appendChild(m);
-    }
-
-    if (item.desc) {
-      const p = document.createElement("p");
-      p.className = "desc";
-      p.textContent = item.desc;
-      body.appendChild(p);
-    }
-
-    row.appendChild(btn);
-    row.appendChild(body);
-    card.appendChild(row);
-
-    if (item.map) {
-      const acts = document.createElement("div");
-      acts.className = "card-actions";
-      const a = document.createElement("a");
-      a.className = "btn-link";
-      a.href = item.map;
-      a.target = "_blank";
-      a.rel = "noopener noreferrer";
-      a.innerHTML = `${mapIcon()} 지도 열기`;
-      acts.appendChild(a);
-      card.appendChild(acts);
-    }
-
-    list.appendChild(card);
+    });
   }
-
-  main.appendChild(list);
-}
-
-function renderBudget() {
-  const main = document.getElementById("content");
-  main.innerHTML = "";
-
-  const hdr = document.createElement("div");
-  hdr.className = "day-header";
-  hdr.innerHTML = `<h2 class="day-title">예산 · 환전</h2><p class="day-sub">2인 기준 · 2027-01-01 환율 기준 · 금액은 대략치예요</p>`;
-  main.appendChild(hdr);
-
-  const stack = document.createElement("div");
-  stack.className = "bud-stack";
-
-  const c1 = document.createElement("section");
-  c1.className = "bud-card";
-  c1.innerHTML = `<h3 class="bud-title">필수 현금 합계</h3>` +
-    `<div class="bud-pair"><div class="bud-row"><span class="k">${BUDGET.total.who}</span><span class="v">${BUDGET.total.amount}</span></div>` +
-    `<p class="bud-note">${BUDGET.total.note}</p></div>` +
-    `<p class="bud-note"><strong>${BUDGET.total.rec}</strong></p>` +
-    `<p class="bud-note">${BUDGET.total.ref}</p>`;
-  stack.appendChild(c1);
-
-  const c2 = document.createElement("section");
-  c2.className = "bud-card";
-  c2.innerHTML = `<h3 class="bud-title">일별 예상 경비 (2인)</h3>` +
-    BUDGET.days.map(r =>
-      `<div class="bud-pair"><div class="bud-row"><span class="k">${r.day} · 현금</span><span class="v">${r.cash}</span></div>` +
-      `<p class="bud-note">(${r.one})${r.cashNote ? " · " + r.cashNote : ""}</p>` +
-      `<div class="bud-row"><span class="k">${r.day} · 카드</span><span class="v">${r.card}</span></div>` +
-      `<p class="bud-note">${r.cardNote}</p></div>`
-    ).join("");
-  stack.appendChild(c2);
-
-  const c3 = document.createElement("section");
-  c3.className = "bud-card";
-  c3.innerHTML = `<h3 class="bud-title">50,000엔 권종 분배</h3><p class="bud-note">${BUDGET.rateNote}</p><div class="bill-list">` +
-    BUDGET.bills.map(b =>
-      `<div class="bill-item"><div class="bill-head"><span>${b.head}</span><span class="yen">${b.amount}</span></div><div class="bill-use">${b.use}</div></div>`
-    ).join("") +
-    `</div><div class="bud-row bud-total"><span class="k">합계</span><span class="v">50,000엔</span></div><p class="bud-note">${BUDGET.splitNote}</p>`;
-  stack.appendChild(c3);
-
-  const c4 = document.createElement("section");
-  c4.className = "bud-card";
-  c4.innerHTML = `<h3 class="bud-title">카드 팁</h3><p class="bud-note">${BUDGET.cardTip}</p>`;
-  stack.appendChild(c4);
-
-  main.appendChild(stack);
 }
 
 function renderChecklist() {
-  const main = document.getElementById("content");
+  const main = document.getElementById("checkPanel");
   main.innerHTML = "";
 
   const hdr = document.createElement("div");
@@ -1346,19 +1470,20 @@ function renderChecklist() {
 }
 
 function renderContent() {
-  if (activeTab === "check") {
-    renderChecklist();
-  } else if (activeTab === "budget") {
-    renderBudget();
-  } else {
-    const day = DAYS.find(d => d.id === activeTab) || DAYS[0];
-    renderDay(day);
-  }
+  for (const p of PANELS) p.hidden = p.dataset.panel !== activeTab;
+  if (activeTab === "check") renderChecklist();
+  syncChecks();
   updateProgress();
 }
 
+bindCardChecks();
 renderTabs();
 renderContent();
+</script>
+<script>
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  navigator.serviceWorker.register('./sw.js').catch(() => {});
+}
 </script>
 </body>
 </html>
