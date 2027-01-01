@@ -455,6 +455,191 @@
     color: var(--ink);
   }
 
+  /* Cost badges (cash / card) */
+  .cost-line {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 6px;
+  }
+
+  .cost {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px;
+    max-width: 100%;
+    padding: 3px 8px 3px 5px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    font-size: 12px;
+    line-height: 1.45;
+    font-weight: 600;
+  }
+
+  .cost.cash {
+    background: var(--warn-bg);
+    border-color: var(--warn-line);
+    color: var(--warn-ink);
+  }
+
+  .cost.card {
+    background: var(--accent-soft);
+    border-color: var(--accent-soft);
+    color: var(--ink);
+  }
+
+  .pay {
+    flex-shrink: 0;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.5;
+    padding: 1px 6px;
+    border-radius: 5px;
+    white-space: nowrap;
+  }
+
+  .pay.cash {
+    background: var(--warn-ink);
+    color: var(--warn-bg);
+  }
+
+  .pay.card {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  /* Day budget summary */
+  .day-budget {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 12px;
+    padding: 11px 12px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+  }
+
+  .db-caption {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--ink-muted);
+  }
+
+  .db-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px;
+  }
+
+  .db-amount {
+    font-family: "JetBrains Mono", "Pretendard", monospace;
+    font-weight: 700;
+    font-size: 14px;
+  }
+
+  .db-note {
+    font-size: 12.5px;
+    color: var(--ink-muted);
+  }
+
+  /* Budget / exchange tab */
+  .bud-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .bud-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .bud-title {
+    margin: 0;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  .bud-pair {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+
+  .bud-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    font-size: 13.5px;
+  }
+
+  .bud-row .k {
+    color: var(--ink-muted);
+  }
+
+  .bud-row .v {
+    font-family: "JetBrains Mono", "Pretendard", monospace;
+    font-weight: 700;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+
+  .bud-note {
+    margin: 0;
+    font-size: 12.5px;
+    color: var(--ink-muted);
+  }
+
+  .bud-total {
+    border-top: 1px solid var(--line);
+    padding-top: 8px;
+  }
+
+  .bill-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .bill-item {
+    padding: 8px 10px;
+    border-radius: var(--radius-sm);
+    background: var(--surface-soft);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .bill-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .bill-head .yen {
+    font-family: "JetBrains Mono", "Pretendard", monospace;
+  }
+
+  .bill-use {
+    font-size: 12.5px;
+    color: var(--ink-muted);
+  }
+
   @media (prefers-reduced-motion: reduce) {
     * { transition: none !important; }
   }
@@ -508,6 +693,12 @@ const DAYS = [
     tab: "1/9 토",
     title: "1/9 (토) · 도착 & 톤파치·돈키호테",
     sub: "16:50 도착 → 가나야마역 → 츠루마이 톤파치 → 사카에 체크인",
+    budget: {
+      cash: "약 8,200엔",
+      one: "1인 4,100엔",
+      cashNote: "택시 이용 시 +1,500~1,900엔",
+      card: "돈키호테 사카에 본점 쇼핑액 별도 (5,000엔↑ 면세)"
+    },
     items: [
       {
         id: "d1_arr",
@@ -521,6 +712,10 @@ const DAYS = [
         time: "18:07→18:31",
         tag: "열차",
         title: "공항 → 가나야마(金山)역 → 츠루마이역",
+        costs: [
+          { type: "cash", text: "뮤스카이 1,360엔 (특급 일반차 910엔) + JR 츠루마이 160엔" },
+          { type: "cash", text: "코인락커 예비 ~500엔" }
+        ],
         desc: "메이테츠 뮤스카이 18:07 → 가나야마 18:31 (24분 · 기본 910엔 + 뮤티켓 450엔 = 1,360엔) 또는 특급 일반차 18:17 → 가나야마 18:49 (32분 · 910엔, 추가권 없음). 놓치면 다음 뮤스카이 18:37 → 19:01이에요. 가나야마역에서 JR 주오선(중앙선 · 1번선 · 다지미/나카쓰가와 방면)으로 갈아타 1정거장(약 3분 · 160엔) 타면 츠루마이역에 도착해요. IC카드(스이카·이코카·마나카) 하나로 메이테츠·JR 둘 다 탈 수 있고, 뮤스카이는 뮤티켓을 따로 사서 타면 돼요."
       },
       {
@@ -530,6 +725,9 @@ const DAYS = [
         title: "톤파치 (とん八)",
         menuLabel: "대표 메뉴",
         menu: "미소돈카츠 정식 (1,800엔) · 미소히레카츠 정식 (1,850엔) · 미소카츠 덮밥 (1,300엔)",
+        costs: [
+          { type: "cash", text: "정식 1,800~1,850엔 · 현금 전용" }
+        ],
         desc: "츠루마이역 6번 출구 도보 5분. 저녁 17:00~20:00 L.O. 오카자키 핫쵸미소(무첨가) 수제 소스. 현금 전용 · 예약 불가 · 17석(대기 있음). 일·화 휴무, 공휴일은 점심만 영업해 1/9(토) 저녁이 유일한 기회예요. 큰 캐리어는 츠루마이·가나야마역 코인락커 참고.",
         map: "https://maps.app.goo.gl/DHm2HyNmFVTpk9Re8?g_st=akt"
       },
@@ -538,6 +736,9 @@ const DAYS = [
         time: "저녁 후",
         tag: "이동",
         title: "톤파치 → 숙소 가는 길",
+        costs: [
+          { type: "cash", text: "지하철 210엔 (택시 이용 시 1,500~1,900엔)" }
+        ],
         desc: "① 지하철(약 10분 · 210엔): 츠루마이역(도보 5분) → 츠루마이선(가미오타이·이누야마 방면) 1정거장 → 가미마에즈역에서 메이조선(사카에·오스간 방면) 환승 → 2정거장 사카에역 하차 → 도보 5~7분. ② 택시: 큰 캐리어가 있거나 피곤하면 톤파치 앞에서 바로 타세요. 약 10~15분, 1,500~1,900엔 안팎(미터 기준 대략치). IC카드(스이카·이코카·마나카)는 지하철에서도 그대로 태그하면 돼요."
       },
       {
@@ -583,6 +784,9 @@ const DAYS = [
         title: "돈키호테 사카에 본점 (24시간)",
         menuLabel: "구매",
         menu: "메롯(melotte) 컬러렌즈 (품절 시 모락 MOLAK)",
+        costs: [
+          { type: "card", text: "5,000엔↑ 면세 · 쇼핑액 별도" }
+        ],
         desc: "2층 컬러렌즈 코너. 여권 챙기면 5,000엔 이상 10% 면세. 메롯 재고·도수는 현장에서 확인하세요.",
         map: "https://maps.google.com/?cid=9054236104770801935&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
       }
@@ -593,6 +797,11 @@ const DAYS = [
     tab: "1/10 일",
     title: "1/10 (일) · @cosme & 오스 미식 데이",
     sub: "화요일 휴무 피해 히츠마부시까지 완벽 클리어",
+    budget: {
+      cash: "약 8,400엔",
+      one: "1인 4,200엔",
+      card: "약 22,000~33,000엔 (1인 약 11,000~16,500엔 · 무하 향수 1병 3,960~14,960엔 포함)"
+    },
     items: [
       {
         id: "d2_komeda",
@@ -601,6 +810,9 @@ const DAYS = [
         title: "코메다 커피 BINO 사카에점",
         menuLabel: "대표 메뉴",
         menu: "모닝 서비스 (오전 11시 전 음료 주문 시 토스트 + 삶은달걀/오구라 팥 선택 무료)",
+        costs: [
+          { type: "card", text: "모닝 약 600~700엔" }
+        ],
         desc: "매일 07:30~23:00. 나고야 대표 모닝 문화로 아침 시작하기 좋아요.",
         map: "https://maps.google.com/?cid=9348175470602895996&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
       },
@@ -612,6 +824,10 @@ const DAYS = [
         title: "@cosme NAGOYA (게이트타워몰 5층)",
         menuLabel: "구매",
         menu: "알폰스 무하 쇼콜라 이데알 체리 초콜릿 1897",
+        costs: [
+          { type: "cash", text: "지하철 왕복 ~420~480엔" },
+          { type: "card", text: "향수 8mL 3,960엔 / 13mL 6,930엔 / 40mL 14,960엔" }
+        ],
         desc: "일요일도 10:00~20:00. 1/9 톤파치 우선으로 일요일 오전 오픈 맞춰 방문. 사카에에서 지하철 약 15분. 실제 재고는 현장 확인 필요.",
         map: "https://maps.google.com/?cid=9709429557293127019&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
       },
@@ -620,6 +836,9 @@ const DAYS = [
         time: "11:15",
         tag: "산책",
         title: "오스칸논 & 오스 상점가",
+        costs: [
+          { type: "cash", text: "길거리 간식 ~2,000엔" }
+        ],
         desc: "매일 06:00~19:00. 사카에에서 걸어 내려가 구경하기 좋아요.",
         map: "https://maps.google.com/?cid=2881118202202290152&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
       },
@@ -630,6 +849,9 @@ const DAYS = [
         title: "곤파루 오스 본점",
         menuLabel: "대표 메뉴",
         menu: "에비후라이 산도 (바삭한 새우튀김 샌드위치)",
+        costs: [
+          { type: "cash", text: "1,700엔 (에비후라이 산도 1,200엔 + 커피 500엔)" }
+        ],
         desc: "매일 08:00~19:00. 레트로 다방 감성 맛집이에요.",
         map: "https://maps.google.com/?cid=12588659716066530604&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
       },
@@ -641,6 +863,9 @@ const DAYS = [
         title: "아츠타 호라이켄 마츠자카야점",
         menuLabel: "대표 메뉴",
         menu: "히츠마부시 (숯불 장어덮밥 · 그대로 / 양념 / 오차즈케)",
+        costs: [
+          { type: "card", text: "히츠마부시 4,950엔" }
+        ],
         desc: "주말 브레이크 없음 11:00~20:30. 1/12(화) 휴무라 무조건 오늘 드세요. 3연휴 웨이팅이 길 수 있어요.",
         map: "https://maps.google.com/?cid=14830168509557160238&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
       },
@@ -651,6 +876,9 @@ const DAYS = [
         title: "야바톤 야바쵸본점",
         menuLabel: "대표 메뉴",
         menu: "와라지 돈카츠 / 미소카츠 (진한 아카미소 소스)",
+        costs: [
+          { type: "card", text: "~1,500~2,000엔" }
+        ],
         desc: "매일 11:00~21:00. 마츠자카야에서 걸어서 금방이에요. 전날(1/9) 톤파치를 드셨다면 미소카츠 이틀 연속이라 야마모토야 혼텐(미소니코미 우동)·세카이노 야마짱(테바사키)으로 바꿔도 좋아요.",
         map: "https://maps.google.com/?cid=998878612653937480&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
       }
@@ -661,6 +889,12 @@ const DAYS = [
     tab: "1/11 월",
     title: "1/11 (월 · 성인의 날) · 시라카와고",
     sub: "일본 3연휴 공휴일 · 종일 투어 확정",
+    budget: {
+      cash: "약 7,000엔",
+      one: "1인 3,500엔",
+      cashNote: "시라카와고 간식·점심·기념품·동전",
+      card: "약 4,000엔 (1인 약 2,000엔)"
+    },
     items: [
       {
         id: "d3_tour",
@@ -668,6 +902,9 @@ const DAYS = [
         tag: "투어 확정",
         must: true,
         title: "시라카와고 일일 투어",
+        costs: [
+          { type: "cash", text: "시라카와고 간식·점심·기념품·동전 약 3,500엔" }
+        ],
         desc: "1월은 눈이 많고 영하권이에요. 미끄럼 방지 신발, 핫팩, 장갑, 두꺼운 양말 꼭 챙기세요."
       },
       {
@@ -675,6 +912,9 @@ const DAYS = [
         time: "저녁",
         tag: "휴식",
         title: "사카에역 복귀 후 식사",
+        costs: [
+          { type: "card", text: "~2,000엔" }
+        ],
         desc: "첫날 못 간 세카이노 야마짱 혼텐(월 16:00~23:15) 또는 야마모토야 혼텐(월 11:00~22:00)으로 마무리하세요."
       }
     ]
@@ -684,13 +924,23 @@ const DAYS = [
     tab: "1/12 화",
     title: "1/12 (화) · 나고야 성 & 귀국",
     sub: "14:48 사카에 출발 → 15:43 공항 도착 (17:50 비행기)",
+    budget: {
+      cash: "약 6,200엔",
+      one: "1인 3,100엔",
+      cashNote: "특급 이용 시 2인 약 5,200엔",
+      card: "약 6,000엔~ (1인 약 3,000엔~)"
+    },
     items: [
       {
         id: "d4_castle",
         time: "09:30",
         tag: "관광",
         title: "나고야 성",
-        desc: "매일 09:00~16:30. 오전 산책 코스로 여유롭게 다녀오기 좋아요.",
+        costs: [
+          { type: "cash", text: "입장료 1,000엔 (2026.10.01 개정 · 현금 결제)" },
+          { type: "cash", text: "시내 지하철 ~500엔" }
+        ],
+        desc: "매일 09:00~16:30. 2026.10.01 개정 입장료 성인 1,000엔 · 현금 결제. 오전 산책 코스로 여유롭게 다녀오기 좋아요.",
         map: "https://maps.google.com/?cid=13390302821165147767&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
       },
       {
@@ -698,6 +948,9 @@ const DAYS = [
         time: "12:00",
         tag: "점심",
         title: "사카에역/나고야역 점심 & 기념품",
+        costs: [
+          { type: "card", text: "점심·카페·면세점 ~3,000엔~" }
+        ],
         desc: "아츠타 호라이켄 마츠자카야점은 화요일 휴무예요. 남은 기념품 여유롭게 챙기세요."
       },
       {
@@ -713,6 +966,9 @@ const DAYS = [
         tag: "열차",
         must: true,
         title: "사카에역 → 중부국제공항(NGO)",
+        costs: [
+          { type: "cash", text: "특급 1,120엔 / 뮤스카이 1,570엔" }
+        ],
         desc: "추천: 14:48 사카에(메이조센 3번선) → 가나야마 14:55/15:05(메이테츠 특급 3번선) → 15:43 도착 (1,120엔). 빠른 뮤스카이는 14:39 출발 → 15:24 도착 (1,570엔)."
       },
       {
@@ -725,6 +981,30 @@ const DAYS = [
     ]
   }
 ];
+
+const BUDGET = {
+  rateNote: "2027-01-01 매매기준율 100엔 = 816.24원 기준 약 40.8만 원 · 공항 현찰 환전 시 약 41.5~42만 원",
+  total: {
+    amount: "약 29,800엔",
+    who: "2인 합계",
+    note: "하루 평균 약 7,450엔",
+    rec: "택시·간식·예비비 포함 40,000~50,000엔 환전 추천",
+    ref: "1인 참고: 약 14,900엔 (예비 포함 20,000엔 권장 · 하루 평균 ~5,000엔)"
+  },
+  days: [
+    { day: "1/9 (토)", cash: "약 8,200엔", one: "1인 4,100엔", cashNote: "택시 이용 시 +1,500~1,900엔", card: "돈키호테 별도", cardNote: "1인 쇼핑액 별도 · 5,000엔↑ 면세" },
+    { day: "1/10 (일)", cash: "약 8,400엔", one: "1인 4,200엔", card: "약 22,000~33,000엔", cardNote: "1인 약 11,000~16,500엔 · 무하 향수 1병(3,960~14,960엔) 포함" },
+    { day: "1/11 (월·공휴일)", cash: "약 7,000엔", one: "1인 3,500엔", cashNote: "시라카와고 간식·점심·기념품·동전", card: "약 4,000엔", cardNote: "1인 약 2,000엔" },
+    { day: "1/12 (화)", cash: "약 6,200엔", one: "1인 3,100엔", cashNote: "특급 이용 시 2인 약 5,200엔", card: "약 6,000엔~", cardNote: "1인 약 3,000엔~ · 점심·카페·면세점" }
+  ],
+  bills: [
+    { head: "10,000엔 × 3장", amount: "30,000엔", use: "IC카드 충전 · 큰 결제 · 비상용" },
+    { head: "5,000엔 × 2장", amount: "10,000엔", use: "톤파치(2인) · 곤파루 · 식사" },
+    { head: "1,000엔 × 10장", amount: "10,000엔", use: "나고야 성(1,000엔) · 오스 · 시라카와고 간식 · 택시" }
+  ],
+  splitNote: "5,000엔권이 없으면 10,000엔 × 3장 + 1,000엔 × 20장으로 바꿔도 돼요.",
+  cardTip: "트래블월렛 없어도 일반 해외결제 카드(VISA · Mastercard 등)로 충분해요."
+};
 
 const DEFAULT_CHECKLIST = [
   { id: "c_passport", text: "여권 챙기기 (돈키호테 5,000엔↑ 10% 면세)" },
@@ -775,7 +1055,7 @@ function updateProgress() {
 
 function renderTabs() {
   const nav = document.getElementById("tabs");
-  const allTabs = [...DAYS.map(d => ({ id: d.id, label: d.tab })), { id: "check", label: "체크리스트" }];
+  const allTabs = [...DAYS.map(d => ({ id: d.id, label: d.tab })), { id: "budget", label: "예산·환전" }, { id: "check", label: "체크리스트" }];
   nav.innerHTML = "";
   for (const t of allTabs) {
     const b = document.createElement("button");
@@ -808,6 +1088,18 @@ function renderDay(day) {
   hdr.className = "day-header";
   hdr.innerHTML = `<h2 class="day-title">${day.title}</h2><p class="day-sub">${day.sub}</p>`;
   main.appendChild(hdr);
+
+  if (day.budget) {
+    const bd = document.createElement("div");
+    bd.className = "day-budget";
+    let bh = `<div class="db-caption">이 날 예상 경비 · <strong>2인 기준</strong> (괄호는 1인 금액 · 항목 배지는 1인 단가)</div>`;
+    bh += `<div class="db-row"><span class="pay cash">현금</span><strong class="db-amount">${day.budget.cash}</strong><span class="db-note">(${day.budget.one})</span>`;
+    if (day.budget.cashNote) bh += `<span class="db-note">${day.budget.cashNote}</span>`;
+    bh += `</div>`;
+    if (day.budget.card) bh += `<div class="db-row"><span class="pay card">카드</span><span class="db-note">${day.budget.card}</span></div>`;
+    bd.innerHTML = bh;
+    main.appendChild(bd);
+  }
 
   const list = document.createElement("div");
   list.className = "timeline";
@@ -845,6 +1137,24 @@ function renderDay(day) {
     h.textContent = item.title;
     body.appendChild(h);
 
+    if (item.costs && item.costs.length) {
+      const cl = document.createElement("div");
+      cl.className = "cost-line";
+      for (const c of item.costs) {
+        const pill = document.createElement("span");
+        pill.className = "cost " + c.type;
+        const badge = document.createElement("b");
+        badge.className = "pay " + c.type;
+        badge.textContent = c.type === "cash" ? "현금" : "카드";
+        const txt = document.createElement("span");
+        txt.textContent = c.text;
+        pill.appendChild(badge);
+        pill.appendChild(txt);
+        cl.appendChild(pill);
+      }
+      body.appendChild(cl);
+    }
+
     if (item.menu) {
       const m = document.createElement("div");
       m.className = "menu-box";
@@ -880,6 +1190,55 @@ function renderDay(day) {
   }
 
   main.appendChild(list);
+}
+
+function renderBudget() {
+  const main = document.getElementById("content");
+  main.innerHTML = "";
+
+  const hdr = document.createElement("div");
+  hdr.className = "day-header";
+  hdr.innerHTML = `<h2 class="day-title">예산 · 환전</h2><p class="day-sub">2인 기준 · 2027-01-01 환율 기준 · 금액은 대략치예요</p>`;
+  main.appendChild(hdr);
+
+  const stack = document.createElement("div");
+  stack.className = "bud-stack";
+
+  const c1 = document.createElement("section");
+  c1.className = "bud-card";
+  c1.innerHTML = `<h3 class="bud-title">필수 현금 합계</h3>` +
+    `<div class="bud-pair"><div class="bud-row"><span class="k">${BUDGET.total.who}</span><span class="v">${BUDGET.total.amount}</span></div>` +
+    `<p class="bud-note">${BUDGET.total.note}</p></div>` +
+    `<p class="bud-note"><strong>${BUDGET.total.rec}</strong></p>` +
+    `<p class="bud-note">${BUDGET.total.ref}</p>`;
+  stack.appendChild(c1);
+
+  const c2 = document.createElement("section");
+  c2.className = "bud-card";
+  c2.innerHTML = `<h3 class="bud-title">일별 예상 경비 (2인)</h3>` +
+    BUDGET.days.map(r =>
+      `<div class="bud-pair"><div class="bud-row"><span class="k">${r.day} · 현금</span><span class="v">${r.cash}</span></div>` +
+      `<p class="bud-note">(${r.one})${r.cashNote ? " · " + r.cashNote : ""}</p>` +
+      `<div class="bud-row"><span class="k">${r.day} · 카드</span><span class="v">${r.card}</span></div>` +
+      `<p class="bud-note">${r.cardNote}</p></div>`
+    ).join("");
+  stack.appendChild(c2);
+
+  const c3 = document.createElement("section");
+  c3.className = "bud-card";
+  c3.innerHTML = `<h3 class="bud-title">50,000엔 권종 분배</h3><p class="bud-note">${BUDGET.rateNote}</p><div class="bill-list">` +
+    BUDGET.bills.map(b =>
+      `<div class="bill-item"><div class="bill-head"><span>${b.head}</span><span class="yen">${b.amount}</span></div><div class="bill-use">${b.use}</div></div>`
+    ).join("") +
+    `</div><div class="bud-row bud-total"><span class="k">합계</span><span class="v">50,000엔</span></div><p class="bud-note">${BUDGET.splitNote}</p>`;
+  stack.appendChild(c3);
+
+  const c4 = document.createElement("section");
+  c4.className = "bud-card";
+  c4.innerHTML = `<h3 class="bud-title">카드 팁</h3><p class="bud-note">${BUDGET.cardTip}</p>`;
+  stack.appendChild(c4);
+
+  main.appendChild(stack);
 }
 
 function renderChecklist() {
@@ -989,6 +1348,8 @@ function renderChecklist() {
 function renderContent() {
   if (activeTab === "check") {
     renderChecklist();
+  } else if (activeTab === "budget") {
+    renderBudget();
   } else {
     const day = DAYS.find(d => d.id === activeTab) || DAYS[0];
     renderDay(day);
