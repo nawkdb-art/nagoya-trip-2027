@@ -3,7 +3,7 @@
    - 아이콘·manifest 등 정적 파일은 캐시 우선 + 네트워크 폴백
    - install 프리캐시도 no-cache로 받아 GitHub Pages(max-age=600)의 오래된 응답을 피한다.
    - 다른 origin 요청은 건드리지 않는다. */
-const CACHE_NAME = 'nagoya-trip-v2';
+const CACHE_NAME = 'nagoya-trip-v3';
 const CACHE_PREFIX = 'nagoya-trip-';
 const PRECACHE_URLS = [
   './',
